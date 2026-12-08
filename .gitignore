@@ -1,0 +1,16 @@
+# Exports and anything built from them stay out of the repository
+data/raw/*.xlsx
+data/raw/*.csv
+!data/raw/manifest.csv
+data/raw/incoming/
+data/bronze/
+data/silver/
+data/gold/
+data/cache/
+data/sample/out/
+dist/
+
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke_test.js",
+    "test:sample": "node tests/smoke_test.js --sample"
+  },
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

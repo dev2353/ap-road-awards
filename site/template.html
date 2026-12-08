@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who built Andhra Pradesh’s roads?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E6FFFB; --panel:#F8FFFE; --ink:#062F2D; --ink2:#3D6662; --line:#CBEDE7;
+  --sea:#C4EEE7; --land:#F8FFFE; --land-out:#E3F5F1; --border:#8FD3C8;
+  --road:#0F766E; --casing:#0B3D3B; --hi:#E0A526; --hi-ink:#2B1D00;
+  --below:#1E6FB5; --above:#B45309; --halo:#F8FFFE; --focus:#14B8A6;
+  --s1:#D5FAF3; --s2:#99F6E4; --s3:#4ED6C2; --s4:#14B8A6; --s5:#0B6B66; --s-ink:#04201F; --s5-ink:#F8FFFE;
+  --accent:#0B3D3B; --accent-ink:#E6FFFB; --soft:#E6FFFB;
+  --shadow:0 1px 2px rgba(3,30,29,.18),0 10px 30px rgba(3,30,29,.22);
+  --page:#14524F; --page-ink:#F8FFFE; --page-ink2:#99F6E4; --a2:#14B8A6;
+  --font-head:"Bricolage Grotesque","Noto Sans Telugu","Nirmala UI","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-body:"Public Sans","Noto Sans Telugu","Nirmala UI","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#072B29; --panel:#0B3D3B; --ink:#E6FFFB; --ink2:#9CCFC7; --line:#185A56;
+    --sea:#062624; --land:#0F4744; --land-out:#0A3533; --border:#1F6E69;
+    --road:#5EEAD4; --casing:#02100F; --hi:#F2C14E; --hi-ink:#2B1D00;
+    --below:#7DB8F0; --above:#F0A45A; --halo:#072B29; --focus:#5EEAD4;
+    --s1:#0F4744; --s2:#105E59; --s3:#0E8077; --s4:#14B8A6; --s5:#99F6E4; --s-ink:#04201F; --s5-ink:#04201F;
+    --accent:#99F6E4; --accent-ink:#04201F; --soft:#0F4744;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35);
+    --page:#0A2E2C; --page-ink:#E6FFFB; --page-ink2:#99F6E4; --a2:#14B8A6;
+  }
+}
+:root[data-theme="dark"]{
+    --bg:#072B29; --panel:#0B3D3B; --ink:#E6FFFB; --ink2:#9CCFC7; --line:#185A56;
+    --sea:#062624; --land:#0F4744; --land-out:#0A3533; --border:#1F6E69;
+    --road:#5EEAD4; --casing:#02100F; --hi:#F2C14E; --hi-ink:#2B1D00;
+    --below:#7DB8F0; --above:#F0A45A; --halo:#072B29; --focus:#5EEAD4;
+    --s1:#0F4744; --s2:#105E59; --s3:#0E8077; --s4:#14B8A6; --s5:#99F6E4; --s-ink:#04201F; --s5-ink:#04201F;
+    --accent:#99F6E4; --accent-ink:#04201F; --soft:#0F4744;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35);
+    --page:#0A2E2C; --page-ink:#E6FFFB; --page-ink2:#99F6E4; --a2:#14B8A6;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--page)}
+body{margin:0;background:radial-gradient(1100px 520px at 85% -8%,color-mix(in srgb,var(--a2) 30%,transparent),transparent 70%),radial-gradient(900px 600px at -10% 40%,color-mix(in srgb,var(--a2) 10%,transparent),transparent 70%),var(--page);background-attachment:fixed;color:var(--page-ink);font:400 15px/1.5 var(--font-body);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 40px}
+h1{font:650 clamp(1.8rem,1.1rem + 2.6vw,2.8rem)/1.04 var(--font-head);letter-spacing:-.028em;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 28px;flex-wrap:wrap;padding-top:6px}
+.intro{flex:1 1 520px;min-width:0}
+.eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow i{display:inline-block;width:18px;height:2px;background:var(--hi);vertical-align:middle;margin-right:10px;border-radius:1px}
+.views{display:inline-flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.views button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--ink2);min-height:40px}
+.views button:hover{color:var(--ink)}
+.views button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.views svg{width:16px;height:16px;flex:none}
+.topctl{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.lang button{border:0;background:none;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--ink2);min-height:30px}
+.lang button[aria-pressed="true"]{background:var(--soft);color:var(--ink)}
+@media (max-width:640px){.topctl{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+:lang(te) h1,:lang(te) .eyebrow,:lang(te) .tile span,:lang(te) th,:lang(te) .field,:lang(te) .tile b{letter-spacing:0}
+:lang(te) .eyebrow,:lang(te) .tile span{text-transform:none}
+:lang(te) h1{line-height:1.3}
+:lang(te) .field,:lang(te) th,:lang(te) .eyebrow{font-size:13px}
+:lang(te) .tile span,:lang(te) .legend,:lang(te) .sub{font-size:12.5px}
+:lang(te) .note,:lang(te) .rmeta,:lang(te) .mapnote{font-size:13.5px}
+.presets .clearall{display:inline-flex;align-items:center;gap:6px}
+.presets .clearall svg{width:14px;height:14px}
+@media (prefers-reduced-motion:no-preference){.views button{transition:background .15s,color .15s}}
+.lede{margin:0;max-width:66ch;color:var(--ink2);font-size:16px}
+.lede a{color:inherit}
+.filters{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:end;margin:22px 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;box-shadow:var(--shadow)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink2)}
+.field input,.field select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-height:40px;color:var(--ink);font-size:14px;font-weight:400;letter-spacing:0}
+.field input:hover,.field select:hover{border-color:var(--border)}
+.field input:focus,.field select:focus{border-color:var(--road);background:var(--panel)}
+.field.grow{flex:1 1 240px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--ink2)}
+#summary{margin:6px 0 12px;max-width:80ch}
+#summary b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;font-weight:500}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hi);margin-right:2px}
+.chip span.x{width:20px;height:20px;border-radius:50%;background:var(--soft);display:inline-grid;place-items:center;line-height:1}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.grid[hidden],#dashview[hidden]{display:none}
+@media (min-width:920px){.grid{grid-template-columns:minmax(380px,5fr) minmax(0,7fr);align-items:start}}
+.mapcol{order:-1}
+@media (min-width:920px){.mapcol{order:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}}
+.mapbox{position:relative;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;background:var(--sea);height:min(58vh,380px)}
+@media (min-width:920px){.mapbox{height:min(76vh,720px)}}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+#map.drag{cursor:grabbing}
+.sea{fill:var(--sea)}
+.land-out{fill:var(--land-out)}
+.land{fill:var(--land);stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
+.dview .land{stroke:var(--halo);stroke-width:1.3}
+.dview .land:hover{fill-opacity:.82}
+.mapctl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:18px;line-height:1;padding:0;box-shadow:var(--shadow);color:var(--ink)}
+.mapctl button:hover,.presets button:hover{border-color:var(--border)}
+.presets{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+.presets button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600;min-height:36px;box-shadow:var(--shadow)}
+.presets button[aria-pressed="true"]{border-color:var(--line)}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;max-width:240px;box-shadow:0 6px 24px rgba(0,0,0,.16);display:none;z-index:3}
+#tip b{display:block;font-weight:600}
+#mapinfo{position:absolute;left:10px;bottom:10px;right:156px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);font-size:13px;display:none;z-index:2;max-height:45%;overflow:auto}
+#mapinfo b{font-weight:600}
+#mapinfo button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:6px 0;font-size:13px}
+.legend{position:absolute;right:10px;bottom:10px;width:140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px;box-shadow:var(--shadow);font-size:11.5px;line-height:1.35;color:var(--ink2)}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.legend .dotl{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--road) 35%,transparent);border:1.4px solid var(--road)}
+.legend .badge{font-style:normal;font-size:10px;font-weight:700;background:var(--panel);color:var(--road);border:1px solid var(--road);border-radius:999px;padding:0 5px;line-height:15px}
+.legend .dash{width:22px;height:0;border-top:3px dotted var(--road)}
+.legend .ring{width:10px;height:10px;border:1.5px dashed var(--ink2);border-radius:50%}
+.mapnote{font-size:12.5px;color:var(--ink2);margin:8px 2px 0;max-width:70ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:13px 14px;font-weight:600;font-size:14px;color:var(--ink2)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.pane{padding:14px 16px 16px}
+.pane[hidden]{display:none}
+.note{font-size:13px;color:var(--ink2);margin:0 0 10px}
+ul.list{list-style:none;margin:0;padding:0}
+.road,.crow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 4px;position:relative}
+ul.list li:first-child .road,ul.list li:first-child .crow{border-top:0}
+.road:hover,.crow:hover{background:var(--soft)}
+.road[aria-current="true"]{background:color-mix(in srgb,var(--hi) 14%,transparent);box-shadow:inset 3px 0 0 var(--hi)}
+.rname{display:block;font-weight:600}
+.rmeta{display:block;font-size:13px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;color:var(--ink2);font-weight:400}
+.more{margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th{font-weight:600;text-align:left;font-size:12px;letter-spacing:.03em;color:var(--ink2);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{background:none;border:0;padding:0;font-weight:600;color:inherit}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.wt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch}
+.gap.neg{color:var(--below)} .gap.pos{color:var(--above)}
+tr.detail td{background:color-mix(in srgb,var(--bg) 70%,var(--panel));padding:12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:8px}
+.dgrid span{display:block;font-size:12.5px;color:var(--ink2)}
+.dgrid b{font-weight:600}
+.dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pager{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink2)}
+.bar{display:block;height:5px;background:var(--soft);border-radius:3px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--road)}
+.chart{width:100%;height:auto;display:block;margin:4px 0 14px}
+.chart text{fill:var(--ink2);font-size:11px;font-family:var(--font-body)}
+.chart .grid-l{stroke:var(--line);stroke-width:1}
+.chart .bar-r{fill:var(--road)}
+.chart .zero{stroke:var(--ink2);stroke-dasharray:4 3}
+.chart .ln{fill:none;stroke:var(--below);stroke-width:2}
+.chart .dot{fill:var(--panel);stroke:var(--below);stroke-width:2}
+h2{font:600 1rem/1.3 var(--font-head);margin:6px 0 2px}
+.empty{padding:18px 6px;color:var(--ink2)}
+.stamp{font-size:12.5px;color:var(--ink2);margin:12px 2px 0}
+@media (max-width:560px){.legend{display:none}#mapinfo{right:10px;max-height:36%}}
+.field select{max-width:260px}
+details.about{margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px 18px;box-shadow:var(--shadow)}
+details.about summary{cursor:pointer;font-weight:600}
+details.about p,details.about li{max-width:75ch;color:var(--ink2);font-size:14px}
+.sugwrap{position:relative}
+#sug{position:absolute;top:100%;left:0;right:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:4px 0 0;padding:4px;list-style:none;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:330px;overflow:auto}
+#sug li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 10px;border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px}
+#sug li[aria-selected="true"],#sug li:hover{background:var(--soft)}
+#sug .sk{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--focus);text-decoration:underline;font-size:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.road,.crow{transition:background .12s}}
+.dview .lg-p,.mapbox:not(.dview) .lg-d{display:none}
+.legend .ramp{display:flex;gap:1px;margin:4px 0 2px}
+.legend .ramp i{margin:0;width:100%;height:10px}
+.hidden-note{margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--ink)}
+.mapbox.full{position:fixed;inset:0;height:100vh;height:100dvh;border:0;border-radius:0;z-index:100}
+.mapcol.full{z-index:100}
+#dashview{margin-top:4px}
+.dash{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:1000px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dash>.years,.dash>.note,.dash>.tiles,.dash>.wide{grid-column:1/-1}
+.dash>.note{margin:-6px 0 0}
+.years,.seg{display:flex;flex-wrap:wrap;gap:6px}
+.years button,.seg button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink2);min-height:34px}
+.years button:hover,.seg button:hover{color:var(--ink);border-color:var(--border)}
+.years button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg{margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--s4)}
+.tile span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
+.tile b{font:650 1.7rem/1.2 var(--font-head);letter-spacing:-.02em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px 16px;min-width:0;box-shadow:var(--shadow)}
+.card h2{font-size:1.08rem;margin:0 0 2px}
+table.dt{min-width:0;font-size:13.5px}
+table.dt td,table.dt th{padding:6px}
+table.dt tr.on td{background:color-mix(in srgb,var(--hi) 14%,transparent)}
+table.dt .linkbtn{text-align:left}
+table.dt td.tc{min-width:180px}
+table.dt th button{white-space:nowrap}
+.sub{display:block;font-size:12px;color:var(--ink2)}
+td.hm{text-align:right;border:2px solid var(--panel);min-width:46px}
+td.hm.s1{background:var(--s1)} td.hm.s2{background:var(--s2)} td.hm.s3{background:var(--s3)}
+td.hm.s4{background:var(--s4);color:var(--s-ink)} td.hm.s5{background:var(--s5);color:var(--s5-ink)}
+table.dt tr.on td.hm.s1{background:var(--s1)} table.dt tr.on td.hm.s2{background:var(--s2)} table.dt tr.on td.hm.s3{background:var(--s3)}
+table.dt tr.on td.hm.s4{background:var(--s4)} table.dt tr.on td.hm.s5{background:var(--s5)}
+td.hm.col{outline:2px solid var(--ink);outline-offset:-2px}
+/* dark page, light content */
+.filters,.panel,.mapbox,.card,.tile,details.about,.legend,#mapinfo,#tip,.views,.lang,#sug,.chip{color:var(--ink)}
+h1{color:var(--page-ink)}
+.eyebrow{color:var(--page-ink2)}
+.lede{color:color-mix(in srgb,var(--page-ink) 80%,transparent)}
+#summary{color:var(--page-ink)}
+#summary b{color:var(--page-ink2)}
+#summary .linkbtn{color:var(--page-ink2)}
+.mapnote,.stamp,.dash>.note{color:color-mix(in srgb,var(--page-ink) 72%,transparent)}
+.years button[aria-pressed="true"]{background:var(--a2);border-color:var(--a2);color:#04201F}
+.views button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.filters,.panel,.mapbox,.card,.tile,details.about{border-color:color-mix(in srgb,var(--a2) 25%,transparent)}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--a2)}
+.tile::before{background:var(--a2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+   <div class="intro">
+    <p class="eyebrow"><i aria-hidden="true"></i><span data-t="eyebrow">Andhra Pradesh · Roads &amp; Buildings · awarded works</span></p>
+    <h1 data-t="h1">Who built Andhra Pradesh’s roads?</h1>
+    <p class="lede" data-t="lede">Awarded works of the Roads &amp; Buildings (R&amp;B) department across Andhra Pradesh, <span id="yrs"></span>, taken from the AP eProcurement portal. Start with a district on the map, or search for a place, road or contractor.</p>
+   </div>
+   <div class="topctl">
+   <div class="lang" role="group" aria-label="Language / భాష"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button></div>
+   <nav class="views" aria-label="Page view">
+    <button type="button" data-view="explore" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span data-t="v_explore">Map and records</span></button>
+    <button type="button" data-view="dash" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="v_dash">Dashboard</span></button>
+   </nav>
+   </div>
+  </header>
+
+  <form class="filters" id="filters" onsubmit="return false" aria-label="Filters">
+    <div class="field grow sugwrap">
+      <label for="q" data-t="l_q">Search a place, road, contractor or tender number</label>
+      <input id="q" type="search" placeholder="Try “Kupp” or “Narsi”" data-tph="ph_q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <ul id="sug" role="listbox" aria-label="Suggestions" hidden></ul>
+    </div>
+    <label class="field"><span data-t="l_dist">District</span> <select id="dist"><option value="" data-t="o_alld">All districts</option></select></label>
+    <label class="field"><span data-t="l_ty">Type of work</span>
+      <select id="ty">
+        <option value="0" data-t="ty0">Roads &amp; bridges</option>
+        <option value="all" data-t="o_allw">All works</option>
+        <option value="2" data-t="ty2">Buildings</option>
+        <option value="1" data-t="ty1">Electrical</option>
+        <option value="3" data-t="ty3">Other</option>
+      </select>
+    </label>
+    <label class="field"><span data-t="l_from">From year</span> <select id="from"><option value="" data-t="o_any">Any</option></select></label>
+    <label class="field"><span data-t="l_to">To year</span> <select id="to"><option value="" data-t="o_any">Any</option></select></label>
+    <label class="field"><span data-t="l_off">Office</span> <select id="off"><option value="" data-t="o_allo">All offices</option></select></label>
+    <button class="btn" id="reset" type="button" data-t="reset">Reset filters</button>
+  </form>
+
+  <p id="summary" aria-live="polite"></p>
+  <ul class="chips" id="chips"></ul>
+
+  <main class="grid">
+    <section class="panel" aria-label="Results">
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" id="t-roads" aria-controls="p-roads" aria-selected="true" data-tab="roads" data-t="t_roads">Roads</button>
+        <button role="tab" id="t-works" aria-controls="p-works" aria-selected="false" data-tab="works" data-t="t_works">Works</button>
+        <button role="tab" id="t-cons" aria-controls="p-cons" aria-selected="false" data-tab="cons" data-t="t_cons">Contractors</button>
+        <button role="tab" id="t-trends" aria-controls="p-trends" aria-selected="false" data-tab="trends" data-t="t_trends">Trends</button>
+      </div>
+      <div class="pane" id="p-roads" role="tabpanel" aria-labelledby="t-roads"></div>
+      <div class="pane" id="p-works" role="tabpanel" aria-labelledby="t-works" hidden></div>
+      <div class="pane" id="p-cons" role="tabpanel" aria-labelledby="t-cons" hidden></div>
+      <div class="pane" id="p-trends" role="tabpanel" aria-labelledby="t-trends" hidden></div>
+    </section>
+
+    <aside class="mapcol" aria-label="Map">
+      <div class="mapbox" id="mapbox">
+        <svg id="map" role="img" aria-label="Map of awarded works in Andhra Pradesh. The district filter, search box and Roads list give the same information as text."></svg>
+        <div class="presets" id="presets">
+          <button type="button" data-p="state" aria-pressed="true" data-t="p_state">Whole state</button>
+          <button type="button" class="clearall" id="mapreset" title="Clear every filter and show the whole state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-t="p_clear">Clear all filters</span></button>
+        </div>
+        <div class="mapctl">
+          <button type="button" id="zin" aria-label="Zoom in">+</button>
+          <button type="button" id="zout" aria-label="Zoom out">−</button>
+          <button type="button" id="full" aria-label="Full screen map" aria-pressed="false" title="Full screen map">⛶</button>
+        </div>
+        <div id="tip"></div>
+        <div id="mapinfo"></div>
+        <div class="legend" aria-hidden="true">
+          <div class="lg-d"><span data-t="lg_d1">Works per district, fewer to more</span><span class="ramp"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i></span><span data-t="lg_d2">Select one to zoom in</span></div>
+          <div class="lg-p">
+            <div><i class="dotl"></i><span data-t="lg_dot">Bigger dot, more works</span></div>
+            <div><i class="badge">+8</i><span data-t="lg_badge">More places nearby, zoom in or select</span></div>
+            <div><i class="dash"></i><span data-t="lg_line">Dotted line, connects places</span></div>
+            <div><i class="ring"></i><span data-t="lg_ring">Spelling matched loosely</span></div>
+            <div class="hidden-note" id="hidden-note"></div>
+          </div>
+        </div>
+      </div>
+      <p class="mapnote" data-t="mapnote">Zoomed out, districts are shaded by number of works. Zoom in or select a district to see places named in the tender text. Only the busiest get a dot; a numbered badge counts the smaller places nearby, and they appear as you zoom in or select the badge. Dotted lines join places named in the same tender and are not the path of the road. All positions are approximate, and some places will be wrong. Works with no recognisable place are counted in their district but have no dot of their own.</p>
+    </aside>
+  </main>
+
+  <section id="dashview" aria-label="Dashboard" hidden><div id="p-dash"></div></section>
+
+  <details class="about">
+    <summary data-t="about">About this data</summary>
+    <ul>
+      <li data-t="ab0">Source: the AP eGP portal (tender.apeprocurement.gov.in), MIS Reports, Tender Details, R&amp;B department. <span id="a-counts"></span></li>
+      <li data-t="ab1">Only R&amp;B works are here. Roads built by Panchayat Raj, municipal bodies, national agencies or others are not included.</li>
+      <li data-t="ab2">“Quoted value” is the winning bid. The gap compares it with the department’s estimate. A low or high gap says nothing by itself about quality or fairness.</li>
+      <li data-t="ab3">Type of work, road names, places and districts were read automatically from the work description and the issuing office, so some will be wrong. Please check against the official record using the Tender ID.</li>
+      <li data-t="ab4">Districts are the present-day ones. Older tenders name districts as they were before 2022.</li>
+      <li data-t="ab5">The portal has no contractor ID, so contractors are grouped by name. Different firms with the same name appear as one, and one firm spelled two ways appears twice.</li>
+      <li data-t="ab6">A work that was tendered again may appear more than once. This is not an official site, and the data does not show whether a work was finished.</li>
+      <li data-t="ab7">Place names and coordinates: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0. District outlines: <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener">india-maps-data</a>.</li>
+    </ul>
+    <p data-t="ab_link"><a href="https://tender.apeprocurement.gov.in/" target="_blank" rel="noopener">Open the official portal</a> (MIS Reports, then Tender Details)</p>
+  </details>
+  <p class="stamp" id="stamp"></p>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script type="application/json" id="geo">__GEO__</script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var D=JSON.parse($("#data").textContent), GEO=JSON.parse($("#geo").textContent);
+var TYPES=D.types, PL=D.places, GR=D.groups, CN=D.contractors, DS=D.districts, OF=D.offices, META=D.meta;
+/* PL: [lat, lon, label, district, looseMatch, otherSpellings] */
+var W=D.works.map(function(a){return {id:a[0],no:a[1],date:a[2],year:+a[2].slice(0,4),text:a[3],ty:a[4],off:a[5],est:a[6],q:a[7],c:a[8],g:a[9],km:a[10],pl:a[11],d:a[12]}});
+W.forEach(function(w){w.gap=(w.est>0&&w.q>0)?(w.q-w.est)/w.est*100:null; w.h=(w.text+" "+w.no+" "+w.id+" "+CN[w.c]).toLowerCase();});
+var Y0=+META.first.slice(0,4), Y1=+META.last.slice(0,4);
+
+var nf=new Intl.NumberFormat("en-IN");
+/* ---------- language: English or Telugu. Data (work text, places, roads, contractors) stays as on the portal. ---------- */
+var LANG="en"; try{ LANG=localStorage.getItem("wbr-lang")==="te"?"te":"en"; }catch(e){}
+function L(en,te){ return LANG==="te"?te:en; }
+var DTE={"Alluri Sitharama Raju":"అల్లూరి సీతారామరాజు","Anakapalli":"అనకాపల్లి","Anantapuramu":"అనంతపురం","Annamayya":"అన్నమయ్య","Bapatla":"బాపట్ల","Chittoor":"చిత్తూరు","East Godavari":"తూర్పు గోదావరి","Eluru":"ఏలూరు","Guntur":"గుంటూరు","Kakinada":"కాకినాడ","Konaseema":"కోనసీమ","Krishna":"కృష్ణా","Kurnool":"కర్నూలు","NTR":"ఎన్టీఆర్","Nandyal":"నంద్యాల","Nellore":"నెల్లూరు","Palnadu":"పల్నాడు","Parvathipuram Manyam":"పార్వతీపురం మన్యం","Prakasam":"ప్రకాశం","Sri Sathya Sai":"శ్రీ సత్యసాయి","Srikakulam":"శ్రీకాకుళం","Tirupati":"తిరుపతి","Visakhapatnam":"విశాఖపట్నం","Vizianagaram":"విజయనగరం","West Godavari":"పశ్చిమ గోదావరి","YSR Kadapa":"వైఎస్ఆర్ కడప"};
+var TYTE={"Roads & bridges":"రోడ్లు & వంతెనలు","Electrical":"విద్యుత్","Buildings":"భవనాలు","Other":"ఇతర"};
+function dname(n){ return LANG==="te"&&DTE[n]?DTE[n]:n; }
+function tname(i){ return L(TYPES[i],TYTE[TYPES[i]]||TYPES[i]); }
+var WTE={"work":["పని","పనులు"],"contractor":["కాంట్రాక్టర్","కాంట్రాక్టర్లు"],"contractor name":["కాంట్రాక్టర్ పేరు","కాంట్రాక్టర్ పేర్లు"],"smaller place":["చిన్న ప్రాంతం","చిన్న ప్రాంతాలు"],"more place":["మరో ప్రాంతం","మరిన్ని ప్రాంతాలు"]};
+var TEH={
+ eyebrow:"ఆంధ్రప్రదేశ్ · రోడ్లు &amp; భవనాల శాఖ · కేటాయించిన పనులు",
+ h1:"ఆంధ్రప్రదేశ్ రోడ్లను ఎవరు నిర్మించారు?",
+ lede:'ఆంధ్రప్రదేశ్ అంతటా రోడ్లు &amp; భవనాల (R&amp;B) శాఖ కేటాయించిన పనులు, <span id="yrs"></span>, AP ఈ-ప్రొక్యూర్‌మెంట్ పోర్టల్ నుండి. మ్యాప్‌లో ఒక జిల్లాతో మొదలుపెట్టండి, లేదా ప్రాంతం, రోడ్డు, కాంట్రాక్టర్ కోసం వెతకండి. పనుల వివరాలు, పేర్లు పోర్టల్‌లో ఉన్నట్లే ఆంగ్లంలో ఉన్నాయి.',
+ v_explore:"మ్యాప్ &amp; రికార్డులు", v_dash:"డాష్‌బోర్డ్",
+ l_q:"ప్రాంతం, రోడ్డు, కాంట్రాక్టర్ లేదా టెండర్ నంబర్ వెతకండి", ph_q:"ఉదా: “Kupp” లేదా “Narsi”",
+ l_dist:"జిల్లా", o_alld:"అన్ని జిల్లాలు", l_ty:"పని రకం", ty0:"రోడ్లు &amp; వంతెనలు", o_allw:"అన్ని పనులు", ty2:"భవనాలు", ty1:"విద్యుత్", ty3:"ఇతర",
+ l_from:"సంవత్సరం నుండి", l_to:"సంవత్సరం వరకు", o_any:"ఏదైనా", l_off:"కార్యాలయం", o_allo:"అన్ని కార్యాలయాలు", reset:"ఫిల్టర్లు తొలగించు",
+ t_roads:"రోడ్లు", t_works:"పనులు", t_cons:"కాంట్రాక్టర్లు", t_trends:"ధోరణులు",
+ p_state:"రాష్ట్రం మొత్తం", p_clear:"అన్ని ఫిల్టర్లు తొలగించు",
+ lg_d1:"జిల్లాకు పనులు, తక్కువ నుండి ఎక్కువ", lg_d2:"దగ్గరగా చూడటానికి ఒక జిల్లాను ఎంచుకోండి", lg_dot:"పెద్ద చుక్క, ఎక్కువ పనులు", lg_badge:"సమీపంలో మరిన్ని ప్రాంతాలు; జూమ్ చేయండి లేదా ఎంచుకోండి", lg_line:"చుక్కల గీత, ప్రాంతాలను కలుపుతుంది", lg_ring:"పేరు సుమారుగా సరిపోలింది",
+ mapnote:"దూరం నుండి చూస్తే, పనుల సంఖ్య ప్రకారం జిల్లాలకు రంగు వేయబడింది. టెండర్‌లో పేర్కొన్న ప్రాంతాలను చూడటానికి జూమ్ చేయండి లేదా జిల్లాను ఎంచుకోండి. ఎక్కువ పనులున్న ప్రాంతాలకే చుక్క ఉంటుంది; సమీపంలోని చిన్న ప్రాంతాలను సంఖ్య బ్యాడ్జ్ లెక్కిస్తుంది, జూమ్ చేసినప్పుడు లేదా బ్యాడ్జ్‌ను ఎంచుకున్నప్పుడు అవి కనిపిస్తాయి. చుక్కల గీతలు ఒకే టెండర్‌లోని ప్రాంతాలను కలుపుతాయి, అవి రోడ్డు అసలు మార్గం కాదు. స్థానాలన్నీ సుమారువే, కొన్ని తప్పుగా ఉండవచ్చు. ప్రాంతం గుర్తించలేని పనులు జిల్లా లెక్కలో ఉంటాయి కానీ వాటికి చుక్క ఉండదు.",
+ about:"ఈ డేటా గురించి",
+ ab0:'మూలం: AP eGP పోర్టల్ (tender.apeprocurement.gov.in), MIS Reports, Tender Details, R&amp;B శాఖ. <span id="a-counts"></span>',
+ ab1:"ఇక్కడ R&amp;B పనులు మాత్రమే ఉన్నాయి. పంచాయతీ రాజ్, పురపాలక సంస్థలు, జాతీయ సంస్థలు లేదా ఇతరులు నిర్మించిన రోడ్లు లేవు.",
+ ab2:"“బిడ్ విలువ” అంటే గెలిచిన బిడ్. తేడా దానిని శాఖ అంచనాతో పోలుస్తుంది. తక్కువ లేదా ఎక్కువ తేడా మాత్రమే నాణ్యత లేదా న్యాయం గురించి ఏమీ చెప్పదు.",
+ ab3:"పని రకం, రోడ్డు పేర్లు, ప్రాంతాలు, జిల్లాలు పని వివరణ, జారీ చేసిన కార్యాలయం నుండి స్వయంచాలకంగా చదవబడ్డాయి, కాబట్టి కొన్ని తప్పుగా ఉంటాయి. టెండర్ ఐడితో అధికారిక రికార్డును సరిచూడండి.",
+ ab4:"జిల్లాలు ప్రస్తుత జిల్లాలు. పాత టెండర్లు 2022 పునర్వ్యవస్థీకరణకు ముందు జిల్లాల పేర్లను వాడతాయి.",
+ ab5:"పోర్టల్‌లో కాంట్రాక్టర్ ఐడి లేదు, కాబట్టి కాంట్రాక్టర్లను పేరు ప్రకారం కలిపాం. ఒకే పేరున్న వేర్వేరు సంస్థలు ఒకటిగా, రెండు రకాలుగా రాసిన ఒకే సంస్థ రెండుగా కనిపించవచ్చు.",
+ ab6:"మళ్లీ టెండర్ పిలిచిన పని ఒకటి కంటే ఎక్కువ సార్లు కనిపించవచ్చు. ఇది అధికారిక వెబ్‌సైట్ కాదు, పని పూర్తయిందో లేదో డేటా చూపదు.",
+ ab7:'ప్రాంతాల పేర్లు, నిర్దేశాంకాలు: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, CC BY 4.0. జిల్లా సరిహద్దులు: <a href="https://github.com/udit-001/india-maps-data" target="_blank" rel="noopener">india-maps-data</a>.',
+ ab_link:'<a href="https://tender.apeprocurement.gov.in/" target="_blank" rel="noopener">అధికారిక పోర్టల్ తెరవండి</a> (MIS Reports, తర్వాత Tender Details)'
+};
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.title=L("Who built Andhra Pradesh’s roads?","ఆంధ్రప్రదేశ్ రోడ్లను ఎవరు నిర్మించారు?");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(el){ if(el._en==null) el._en=el.innerHTML; var k=el.getAttribute("data-t"); el.innerHTML=LANG==="te"&&TEH[k]?TEH[k]:el._en; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tph]"),function(el){ if(el._en==null) el._en=el.placeholder; el.placeholder=LANG==="te"?TEH[el.getAttribute("data-tph")]:el._en; });
+  Array.prototype.forEach.call($("#dist").options,function(o){ if(o.value!=="") o.textContent=dname(DS[+o.value]); });
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){ b.setAttribute("aria-pressed",String(b.dataset.lang===LANG)); });
+  $("#mapreset").title=L("Clear every filter, including type of work, and show the whole state","పని రకంతో సహా అన్ని ఫిల్టర్లు తొలగించి రాష్ట్రం మొత్తం చూపించు");
+  var fs=$("#mapbox").classList.contains("full"); $("#full").setAttribute("aria-label",fs?L("Leave full screen","పూర్తి స్క్రీన్ నుండి బయటకు"):L("Full screen map","పూర్తి స్క్రీన్ మ్యాప్")); $("#full").title=$("#full").getAttribute("aria-label");
+  $("#yrs").textContent=L(Y0+" to "+Y1,Y0+" నుండి "+Y1+" వరకు");
+  $("#a-counts").textContent=L("Only tenders with status “Awarded” are included: "+nf.format(META.awarded)+" of "+nf.format(META.tenders)+" tenders downloaded.","“Awarded” స్థితి ఉన్న టెండర్లు మాత్రమే ఉన్నాయి: డౌన్‌లోడ్ చేసిన "+nf.format(META.tenders)+" టెండర్లలో "+nf.format(META.awarded)+".");
+  var dl=META.downloaded?fdate(META.downloaded):L("(date not recorded)","(తేదీ నమోదు కాలేదు)");
+  $("#stamp").textContent=L("Data downloaded "+dl+". Latest awarded tender published "+fdate(META.last)+".","డేటా డౌన్‌లోడ్ తేదీ: "+dl+". చివరిగా కేటాయించిన టెండర్ ప్రచురణ: "+fdate(META.last)+".");
+}
+function inr(v){ var cr=L(" cr"," కోట్లు"), lk=L(" lakh"," లక్షలు"); if(v>=1e9) return "₹"+nf.format(Math.round(v/1e7))+cr; if(v>=1e7) return "₹"+(v/1e7).toFixed(2)+cr; if(v>=1e5) return "₹"+(v/1e5).toFixed(2)+lk; return "₹"+nf.format(Math.round(v)); }
+function money(v){ return v>0?inr(v):L("Not recorded","నమోదు కాలేదు"); }
+function pct(g){ if(g===null) return "—"; var s=g>0?"+":(g<0?"−":""); return s+Math.abs(g).toFixed(1)+"%"; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function median(a){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y}), m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2; }
+function gaps(list){ var o=[]; for(var i=0;i<list.length;i++) if(list[i].gap!==null) o.push(list[i].gap); return o; }
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MONTE=["జన","ఫిబ్ర","మార్చి","ఏప్రి","మే","జూన్","జులై","ఆగ","సెప్టెం","అక్టో","నవం","డిసెం"];
+function fdate(d){ var p=d.split("-"); return (+p[2])+" "+(LANG==="te"?MONTE:MON)[+p[1]-1]+" "+p[0]; }
+function sum(a){ var s=0; for(var i=0;i<a.length;i++) s+=a[i].q; return s; }
+function plural(n,word){ if(LANG==="te"&&WTE[word]) return nf.format(n)+" "+WTE[word][n===1?0:1]; return nf.format(n)+" "+word+(n===1?"":"s"); }
+function noWorks(){ return '<p class="empty">'+L("No works match these filters.","ఈ ఫిల్టర్లకు సరిపోయే పనులు లేవు.")+"</p>"; }
+
+/* ---------- state ---------- */
+var S={q:"",ty:"0",from:"",to:"",off:"",d:-1,c:-1,g:-1,pl:-1,tab:"roads",view:"explore",sort:"date",dir:-1,page:0,open:null,rlimit:40};
+var DID=null;
+var C={base:[],baseNoC:[],view:[],noD:[],noY:[],pc:{},dc:{},gsNoP:[]};
+var PAGE=15;
+
+function compute(){
+  var q=S.q.trim().toLowerCase(), from=+S.from||0, to=+S.to||9999, ty=S.ty==="all"?-1:+S.ty, off=S.off===""?-1:+S.off;
+  var base=[], noC=[], noP=[], noD=[], noY=[];
+  for(var i=0;i<W.length;i++){
+    var w=W[i];
+    if((ty>=0&&w.ty!==ty)||(off>=0&&w.off!==off)||(q&&w.h.indexOf(q)<0)) continue;
+    var okC=S.c<0||w.c===S.c, okD=S.d<0||w.d===S.d, okP=S.pl<0||w.pl.indexOf(S.pl)>=0;
+    if(okC) noY.push(w);
+    if(w.year<from||w.year>to) continue;
+    if(okC) noD.push(w);
+    if(okC&&okD) noP.push(w);
+    if(okD&&okP) noC.push(w);
+    if(okC&&okD&&okP) base.push(w);
+  }
+  C.base=base; C.baseNoC=noC; C.noD=noD; C.noY=noY;
+  C.view=S.g<0?base:base.filter(function(w){return w.g===S.g});
+  var pc={}, dc={};
+  noP.forEach(function(w){ w.pl.forEach(function(p){ var o=pc[p]||(pc[p]={n:0,sum:0}); o.n++; o.sum+=w.q; }); });
+  noD.forEach(function(w){ if(w.d<0) return; var o=dc[w.d]||(dc[w.d]={n:0,sum:0}); o.n++; o.sum+=w.q; });
+  C.pc=pc; C.dc=dc; C.gsNoP=groupStats(noP);
+}
+function groupStats(list){
+  var m={}, out=[];
+  list.forEach(function(w){
+    if(w.g<0) return;
+    var s=m[w.g];
+    if(!s){ s=m[w.g]={g:w.g,n:0,sum:0,y0:9999,y1:0,cs:{},ds:{}}; out.push(s); }
+    s.n++; s.sum+=w.q; if(w.year<s.y0)s.y0=w.year; if(w.year>s.y1)s.y1=w.year; s.cs[w.c]=1; if(w.d>=0) s.ds[w.d]=(s.ds[w.d]||0)+1;
+  });
+  return out;
+}
+function isMapped(g){ return GR[g].places.length>0; }
+
+/* ---------- summary & chips ---------- */
+function chip(kind,label){ return '<li><button class="chip" data-clear="'+kind+'">'+label+' <span class="x" aria-hidden="true">×</span><span class="sr">'+L("Clear","తొలగించు")+'</span></button></li>'; }
+function renderSummary(){
+  var WL=C.view, cs={}; WL.forEach(function(w){cs[w.c]=1});
+  var el=$("#summary"), nc=Object.keys(cs).length, med=median(gaps(WL));
+  DID=null;
+  if(!WL.length){ el.textContent=L("No awarded works match these filters.","ఈ ఫిల్టర్లకు సరిపోయే కేటాయించిన పనులు లేవు."); }
+  else if(LANG==="te") el.innerHTML="మొత్తం <b>"+inr(sum(WL))+"</b> విలువైన <b>"+nf.format(WL.length)+"</b> కేటాయించిన పనులు, <b>"+nf.format(nc)+"</b> కాంట్రాక్టర్లు గెలుచుకున్నారు."+(med===null?"":" గెలిచిన బిడ్‌ల మధ్యస్థం శాఖ అంచనాతో పోలిస్తే <b>"+pct(med)+"</b>.");
+  else el.innerHTML="Showing <b>"+nf.format(WL.length)+"</b> awarded "+(WL.length===1?"work":"works")+" worth <b>"+inr(sum(WL))+"</b>, won by <b>"+nf.format(nc)+"</b> "+(nc===1?"contractor":"contractors")+"."+(med===null?"":" The median winning quote was <b>"+pct(med)+"</b> against the department’s estimate.");
+  if(S.q.trim()&&!WL.length){ var sg=suggest(S.q); if(sg.length){ DID=sg[0]; el.insertAdjacentHTML("beforeend",L(" Did you mean "," మీ ఉద్దేశం ")+'<button class="linkbtn" data-did="1">'+esc(sugLabel(sg[0]))+"</button>?"); } }
+  var ch="";
+  if(S.d>=0) ch+=chip("d",L("District: ","జిల్లా: ")+esc(dname(DS[S.d])));
+  if(S.pl>=0) ch+=chip("p",L("Place: ","ప్రాంతం: ")+esc(PL[S.pl][2]));
+  if(S.g>=0) ch+=chip("g",L("Road: ","రోడ్డు: ")+esc(GR[S.g].name));
+  if(S.c>=0) ch+=chip("c",L("Contractor: ","కాంట్రాక్టర్: ")+esc(CN[S.c]));
+  $("#chips").innerHTML=ch;
+}
+
+/* ---------- roads tab ---------- */
+function renderRoads(){
+  var st=groupStats(C.base).sort(function(a,b){return b.n-a.n||b.sum-a.sum});
+  var ungrouped=0; C.base.forEach(function(w){ if(w.ty===0&&w.g<0) ungrouped++; });
+  if(!st.length){ $("#p-roads").innerHTML='<p class="empty">'+L("No named roads match these filters. Try another type of work, or clear the place or search.","ఈ ఫిల్టర్లకు సరిపోయే రోడ్లు లేవు. వేరే పని రకాన్ని ఎంచుకోండి, లేదా ప్రాంతం లేదా శోధనను తొలగించండి.")+'</p>'; return; }
+  var h='<p class="note">'+(S.pl>=0?L("Roads and sections that include "+esc(PL[S.pl][2])+". ",esc(PL[S.pl][2])+" ఉన్న రోడ్లు, సెక్షన్లు. "):"")+L(nf.format(st.length)+' roads and maintenance sections. Select one to see its works. A road appears here when its name or section could be read from the tender.',nf.format(st.length)+' రోడ్లు, నిర్వహణ సెక్షన్లు. పనులు చూడటానికి ఒకదాన్ని ఎంచుకోండి. టెండర్ నుండి రోడ్డు పేరు లేదా సెక్షన్ చదవగలిగితేనే అది ఇక్కడ కనిపిస్తుంది.');
+  if(ungrouped) h+=L(" "+nf.format(ungrouped)+" road works could not be matched to a named road and appear only under Works."," "+nf.format(ungrouped)+" రోడ్డు పనులను ఏ రోడ్డుకూ జత చేయలేకపోయాం; అవి ‘పనులు’ ట్యాబ్‌లో మాత్రమే ఉన్నాయి.");
+  h+='</p><ul class="list">';
+  st.slice(0,S.rlimit).forEach(function(s){
+    var g=GR[s.g], nc=Object.keys(s.cs).length, yrs=s.y0===s.y1?s.y0:L(s.y0+" to "+s.y1,s.y0+" నుండి "+s.y1);
+    var ds=Object.keys(s.ds).sort(function(a,b){return s.ds[b]-s.ds[a]});
+    h+='<li><button class="road" data-g="'+s.g+'"'+(S.g===s.g?' aria-current="true"':"")+'><span class="rname">'+esc(g.name)+(g.kind==="section"?'<span class="tag">'+L("section maintenance","సెక్షన్ నిర్వహణ")+'</span>':"")+(isMapped(s.g)?"":'<span class="tag">'+L("not on map","మ్యాప్‌లో లేదు")+'</span>')+'</span><span class="rmeta">'+(ds.length?esc(dname(DS[ds[0]]))+(ds.length>1?L(" and nearby"," మరియు పరిసరాలు"):"")+": ":"")+plural(s.n,"work")+", "+inr(s.sum)+", "+yrs+", "+plural(nc,"contractor")+"</span></button></li>";
+  });
+  h+="</ul>";
+  if(st.length>S.rlimit) h+='<button class="btn more" id="morer">'+L("Show "+Math.min(40,st.length-S.rlimit)+" more roads","మరో "+Math.min(40,st.length-S.rlimit)+" రోడ్లు చూపించు")+'</button>';
+  $("#p-roads").innerHTML=h;
+}
+
+/* ---------- works tab ---------- */
+function sortedView(){
+  var a=C.view.slice(), k=S.sort, d=S.dir;
+  a.sort(function(x,y){
+    var vx=x[k], vy=y[k];
+    if(vx===null||vy===null) return vx===vy?0:(vx===null?1:-1);
+    return vx<vy?-d:(vx>vy?d:0);
+  });
+  return a;
+}
+function sortHead(label,key,cls){
+  var on=S.sort===key, arrow=on?(S.dir<0?" ↓":" ↑"):"";
+  return '<th class="'+(cls||"")+'" aria-sort="'+(on?(S.dir<0?"descending":"ascending"):"none")+'"><button data-sort="'+key+'">'+label+arrow+"</button></th>";
+}
+function renderWorks(){
+  var a=sortedView(), pages=Math.max(1,Math.ceil(a.length/PAGE));
+  if(S.page>=pages) S.page=pages-1;
+  if(S.page<0) S.page=0;
+  var rows=a.slice(S.page*PAGE,S.page*PAGE+PAGE);
+  if(!a.length){ $("#p-works").innerHTML=noWorks(); return; }
+  var h='<div class="scroll"><table><thead><tr>'+sortHead(L("Published","ప్రచురణ"),"date")+'<th>'+L("Work","పని")+'</th>'+sortHead(L("Quoted","బిడ్ విలువ"),"q","num")+sortHead(L("Vs estimate","అంచనాతో తేడా"),"gap","num")+"<th>"+L("Contractor","కాంట్రాక్టర్")+"</th><th>"+L("Tender ID","టెండర్ ఐడి")+"</th></tr></thead><tbody>";
+  rows.forEach(function(w){
+    var open=S.open===w.id;
+    h+='<tr class="row" data-open="'+w.id+'" tabindex="0" aria-expanded="'+open+'"><td>'+fdate(w.date)+'</td><td><span class="wt">'+esc(w.text)+'</span></td><td class="num">'+money(w.q)+'</td><td class="num gap '+(w.gap<0?"neg":(w.gap>0?"pos":""))+'">'+pct(w.gap)+"</td><td>"+esc(CN[w.c])+"</td><td>"+w.id+"</td></tr>";
+    if(open){
+      h+='<tr class="detail"><td colspan="6"><div>'+esc(w.text)+'</div><div class="dgrid">'+
+        "<div><span>"+L("Tender ID","టెండర్ ఐడి")+"</span><b>"+w.id+"</b></div>"+
+        "<div><span>"+L("Tender number","టెండర్ నంబర్")+"</span><b>"+esc(w.no)+"</b></div>"+
+        "<div><span>"+L("Department estimate","శాఖ అంచనా")+"</span><b>"+(w.est>0?inr(w.est)+" (₹"+nf.format(w.est)+")":money(0))+"</b></div>"+
+        "<div><span>"+L("Winning quote","గెలిచిన బిడ్")+"</span><b>"+(w.q>0?inr(w.q)+" (₹"+nf.format(w.q)+")":money(0))+"</b></div>"+
+        "<div><span>"+L("Contractor","కాంట్రాక్టర్")+"</span><b>"+esc(CN[w.c])+"</b></div>"+
+        "<div><span>"+L("Type (read from text)","రకం (వివరణ నుండి)")+"</span><b>"+tname(w.ty)+"</b></div>"+
+        (w.d>=0?"<div><span>"+L("District (approximate)","జిల్లా (సుమారు)")+"</span><b>"+esc(dname(DS[w.d]))+"</b></div>":"")+
+        (w.pl.length?"<div><span>"+L("Places read from text","వివరణలోని ప్రాంతాలు")+"</span><b>"+w.pl.map(function(p){return esc(PL[p][2])}).join(", ")+"</b></div>":"")+
+        (w.km?"<div><span>"+L("Chainage","చైనేజ్ (కి.మీ.)")+"</span><b>"+esc(w.km)+"</b></div>":"")+
+        "<div><span>"+L("Office","కార్యాలయం")+"</span><b>"+esc(OF[w.off])+"</b></div></div>"+
+        '<div class="dact">'+
+        (w.g>=0?'<button class="btn" data-pick="'+w.g+'">'+L("Show this road","ఈ రోడ్డు చూపించు")+'</button>':"")+
+        '<button class="btn" data-cpick="'+w.c+'">'+L("All works by this contractor","ఈ కాంట్రాక్టర్ అన్ని పనులు")+'</button>'+
+        '<a class="btn" href="https://tender.apeprocurement.gov.in/" target="_blank" rel="noopener">'+L("Check on official portal (search Tender ID "+w.id+")","అధికారిక పోర్టల్‌లో సరిచూడండి (టెండర్ ఐడి "+w.id+" వెతకండి)")+"</a></div></td></tr>";
+    }
+  });
+  h+="</tbody></table></div>";
+  h+='<div class="pager"><button class="btn" id="prev"'+(S.page===0?" disabled":"")+'>'+L("Previous","మునుపటి")+'</button><span>'+L("Page "+nf.format(S.page+1)+" of "+nf.format(pages),"పేజీ "+nf.format(S.page+1)+" / "+nf.format(pages))+'</span><button class="btn" id="next"'+(S.page>=pages-1?" disabled":"")+'>'+L("Next","తదుపరి")+'</button></div>';
+  $("#p-works").innerHTML=h;
+}
+
+/* ---------- contractors tab ---------- */
+function renderCons(){
+  var m={}, out=[];
+  C.baseNoC.forEach(function(w){
+    var s=m[w.c]; if(!s){ s=m[w.c]={c:w.c,n:0,sum:0,gaps:[]}; out.push(s); }
+    s.n++; s.sum+=w.q; if(w.gap!==null) s.gaps.push(w.gap);
+  });
+  out.sort(function(a,b){return b.sum-a.sum});
+  var total=out.reduce(function(a,s){return a+s.sum},0);
+  if(!out.length){ $("#p-cons").innerHTML='<p class="empty">'+L("No contractors match these filters.","ఈ ఫిల్టర్లకు సరిపోయే కాంట్రాక్టర్లు లేరు.")+'</p>'; return; }
+  var top10=out.slice(0,10).reduce(function(a,s){return a+s.sum},0);
+  var tp=(total?Math.round(top10/total*100):0);
+  var h='<p class="note">'+plural(out.length,"contractor name")+L(" won works matching the filters. The ten largest won "+tp+"% of the value. Names are as written on the portal, so one name may cover more than one firm. Select one to see its works."," ఈ ఫిల్టర్లకు సరిపోయే పనులు గెలుచుకున్నాయి. మొదటి పది మంది విలువలో "+tp+"% పొందారు. పేర్లు పోర్టల్‌లో ఉన్నట్లే ఉన్నాయి, కాబట్టి ఒకే పేరు ఒకటి కంటే ఎక్కువ సంస్థలను సూచించవచ్చు. పనులు చూడటానికి ఒకదాన్ని ఎంచుకోండి.")+"</p><ul class=\"list\">";
+  var max=out[0].sum||1;
+  out.slice(0,60).forEach(function(s){
+    var med=median(s.gaps);
+    h+='<li><button class="crow" data-c="'+s.c+'"><span class="rname">'+esc(CN[s.c])+'</span><span class="rmeta">'+plural(s.n,"work")+", "+inr(s.sum)+", "+(total?(s.sum/total*100).toFixed(1):0)+L("% of value","% విలువ")+(med===null?"":L(", median quote "+pct(med)+" against estimate",", అంచనాతో మధ్యస్థ తేడా "+pct(med)))+'</span><span class="bar"><i style="width:'+(s.sum/max*100).toFixed(1)+'%"></i></span></button></li>';
+  });
+  h+="</ul>";
+  if(out.length>60) h+='<p class="note">'+L("Showing the 60 largest. Use the search box to find others.","అతిపెద్ద 60 మంది మాత్రమే చూపబడ్డారు. ఇతరుల కోసం శోధన పెట్టె ఉపయోగించండి.")+'</p>';
+  $("#p-cons").innerHTML=h;
+}
+
+/* ---------- trends tab ---------- */
+function niceMax(v){ if(v<=0) return 1; var p=Math.pow(10,Math.floor(Math.log10(v))), f=v/p; var n=f<=1?1:(f<=2?2:(f<=5?5:10)); return n*p; }
+function renderTrends(){
+  var WL=C.base;
+  if(!WL.length){ $("#p-trends").innerHTML=noWorks(); return; }
+  var ys=[], by={}; for(var y=Y0;y<=Y1;y++){ ys.push(y); by[y]=[]; }
+  WL.forEach(function(w){ by[w.year].push(w); });
+  var agg=ys.map(function(y){ var a=by[y]; return {y:y,n:a.length,sum:sum(a),med:median(gaps(a))}; });
+  var W1=640,H1=230,ml=58,mr=8,mt=18,mb=26, iw=W1-ml-mr, ih=H1-mt-mb;
+  var mx=niceMax(Math.max.apply(null,agg.map(function(a){return a.sum/1e7})));
+  var band=iw/ys.length, bw=band*0.6, g1="";
+  for(var i=0;i<=4;i++){ var v=mx*i/4, yy=mt+ih-ih*i/4; g1+='<line class="grid-l" x1="'+ml+'" x2="'+(W1-mr)+'" y1="'+yy+'" y2="'+yy+'"/><text x="'+(ml-6)+'" y="'+(yy+4)+'" text-anchor="end">₹'+nf.format(+v.toFixed(2))+L(" cr"," కో")+"</text>"; }
+  agg.forEach(function(a,i){
+    var h=ih*(a.sum/1e7)/mx, x=ml+band*i+(band-bw)/2;
+    g1+='<rect class="bar-r" x="'+x+'" y="'+(mt+ih-h)+'" width="'+bw+'" height="'+h+'" rx="2"><title>'+a.y+": "+plural(a.n,"work")+", "+inr(a.sum)+"</title></rect>";
+    if(a.n) g1+='<text x="'+(x+bw/2)+'" y="'+(mt+ih-h-4)+'" text-anchor="middle">'+a.n+"</text>";
+    g1+='<text x="'+(x+bw/2)+'" y="'+(H1-8)+'" text-anchor="middle">'+a.y+"</text>";
+  });
+  var meds=agg.filter(function(a){return a.med!==null}).map(function(a){return a.med});
+  var lo=Math.min(-12,Math.floor(Math.min.apply(null,meds.concat(0))-1)), hi=Math.max(6,Math.ceil(Math.max.apply(null,meds.concat(0))+1));
+  var H2=210, ih2=H2-mt-mb, g2="", ty=function(v){return mt+ih2*(hi-v)/(hi-lo)};
+  [lo,Math.round(lo/2),0,Math.round(hi/2),hi].forEach(function(v){ g2+='<line class="'+(v===0?"zero":"grid-l")+'" x1="'+ml+'" x2="'+(W1-mr)+'" y1="'+ty(v)+'" y2="'+ty(v)+'"/><text x="'+(ml-6)+'" y="'+(ty(v)+4)+'" text-anchor="end">'+(v>0?"+":(v<0?"−":""))+Math.abs(v)+"%</text>"; });
+  var pts=[], dots="";
+  agg.forEach(function(a,i){
+    var x=ml+band*i+band/2;
+    if(a.med!==null){ pts.push(x+","+ty(a.med)); dots+='<circle class="dot" cx="'+x+'" cy="'+ty(a.med)+'" r="4"><title>'+a.y+L(": median ",": మధ్యస్థం ")+pct(a.med)+" ("+plural(a.n,"work")+")</title></circle>"; }
+    g2+='<text x="'+x+'" y="'+(H2-8)+'" text-anchor="middle">'+a.y+"</text>";
+  });
+  g2+='<polyline class="ln" points="'+pts.join(" ")+'"/>'+dots;
+  var cs={}; WL.forEach(function(w){cs[w.c]=(cs[w.c]||0)+w.q});
+  var vals=Object.keys(cs).map(function(k){return cs[k]}).sort(function(a,b){return b-a});
+  var tot=vals.reduce(function(a,b){return a+b},0);
+  function share(n){ return tot?Math.round(vals.slice(0,n).reduce(function(a,b){return a+b},0)/tot*100):0; }
+  $("#p-trends").innerHTML=
+    "<h2>"+L("Awarded value per year","సంవత్సరానికి కేటాయించిన విలువ")+"</h2><p class=\"note\">"+L("Bars show the total winning quotes in ₹ crore, and the number above each bar is how many works were awarded. Years are by publication date. "+Y1+" is incomplete: recent tenders may not yet be marked as awarded.","బార్లు గెలిచిన బిడ్‌ల మొత్తాన్ని ₹ కోట్లలో చూపుతాయి; ప్రతి బార్ పైన ఉన్న సంఖ్య కేటాయించిన పనుల సంఖ్య. సంవత్సరాలు ప్రచురణ తేదీ ప్రకారం. "+Y1+" పూర్తి కాలేదు: ఇటీవలి టెండర్లు ఇంకా కేటాయించినట్లు నమోదు కాకపోవచ్చు.")+"</p>"+
+    '<svg class="chart" viewBox="0 0 '+W1+" "+H1+'" role="img" aria-label="'+L("Awarded value per year","సంవత్సరానికి కేటాయించిన విలువ")+'">'+g1+"</svg>"+
+    "<h2>"+L("How far winning quotes sit from the estimate","గెలిచిన బిడ్‌లు అంచనాకు ఎంత దూరంలో ఉన్నాయి")+"</h2><p class=\"note\">"+L("Median across works in each year. Below the line means winners quoted under the department’s estimate.","ప్రతి సంవత్సరం పనుల మధ్యస్థం. గీత కంటే దిగువ అంటే శాఖ అంచనా కంటే తక్కువకు బిడ్ వేశారు.")+"</p>"+
+    '<svg class="chart" viewBox="0 0 '+W1+" "+H2+'" role="img" aria-label="'+L("Median gap between quote and estimate per year","సంవత్సరానికి బిడ్, అంచనా మధ్య మధ్యస్థ తేడా")+'">'+g2+"</svg>"+
+    "<h2>"+L("Who wins the work","పనులు ఎవరు గెలుస్తున్నారు")+"</h2><p class=\"note\">"+L("Across the works matching the filters, the 5 largest contractors won "+share(5)+"% of the value, the 10 largest "+share(10)+"%, and the 20 largest "+share(20)+"%, out of "+nf.format(vals.length)+" contractor names.","ఈ ఫిల్టర్లకు సరిపోయే పనుల్లో, మొదటి 5 కాంట్రాక్టర్లు విలువలో "+share(5)+"%, మొదటి 10 మంది "+share(10)+"%, మొదటి 20 మంది "+share(20)+"% పొందారు (మొత్తం "+nf.format(vals.length)+" కాంట్రాక్టర్ పేర్లలో).")+"</p>";
+}
+
+/* ---------- dashboard tab ---------- */
+var DASH={sort:"v",dir:-1,heat:"n"};
+var SIZES=[[5e5,"Under ₹5 lakh","₹5 లక్షల లోపు"],[1e6,"₹5 to 10 lakh","₹5 నుండి 10 లక్షలు"],[5e6,"₹10 to 50 lakh","₹10 నుండి 50 లక్షలు"],[1e7,"₹50 lakh to 1 crore","₹50 లక్షల నుండి 1 కోటి"],[1e8,"₹1 to 10 crore","₹1 నుండి 10 కోట్లు"],[Infinity,"₹10 crore and above","₹10 కోట్లు, ఆపైన"]];
+var GAPS=[["More than 10% below","అంచనా కంటే 10%కి పైగా తక్కువ"],["5% to 10% below","5% నుండి 10% తక్కువ"],["Up to 5% below","5% వరకు తక్కువ"],["At the estimate","అంచనాకు సమానం"],["Up to 5% above","5% వరకు ఎక్కువ"],["More than 5% above","5%కి పైగా ఎక్కువ"]];
+function gapBucket(g){ if(Math.abs(g)<0.05) return 3; if(g<-10) return 0; if(g<-5) return 1; if(g<0) return 2; return g<=5.05?4:5; }
+function districtStats(list){
+  var m={};
+  list.forEach(function(w){
+    if(w.d<0) return;
+    var s=m[w.d]||(m[w.d]={d:w.d,n:0,v:0,qs:[],cs:{}});
+    s.n++; s.v+=w.q; if(w.q>0) s.qs.push(w.q);
+    var c=s.cs[w.c]||(s.cs[w.c]={n:0,v:0}); c.n++; c.v+=w.q;
+  });
+  return Object.keys(m).map(function(k){
+    var s=m[k], keys=Object.keys(s.cs), top=keys.reduce(function(a,c){return s.cs[c].v>s.cs[a].v?c:a},keys[0]);
+    return {d:s.d,name:DS[s.d],n:s.n,v:s.v,nc:keys.length,med:median(s.qs)||0,top:+top,topn:s.cs[top].n,topv:s.cs[top].v,share:s.v?s.cs[top].v/s.v*100:0};
+  });
+}
+function bar(v,max){ return '<span class="bar"><i style="width:'+(max?v/max*100:0).toFixed(1)+'%"></i></span>'; }
+function card(title,note,body,cls){ return '<section class="card'+(cls?" "+cls:"")+'"><h2>'+title+"</h2>"+(note?'<p class="note">'+note+"</p>":"")+body+"</section>"; }
+function table(head,rows){ return '<div class="scroll"><table class="dt"><thead><tr>'+head+"</tr></thead><tbody>"+rows+"</tbody></table></div>"; }
+function dhead(label,key,cls){
+  var on=DASH.sort===key;
+  return '<th class="'+(cls||"")+'" aria-sort="'+(on?(DASH.dir<0?"descending":"ascending"):"none")+'"><button data-dsort="'+key+'">'+label+(on?(DASH.dir<0?" ↓":" ↑"):"")+"</button></th>";
+}
+function renderDash(){
+  var WL=C.view, one=S.from&&S.from===S.to;
+  var period=one?S.from:((S.from||S.to)?L((S.from||Y0)+" to "+(S.to||Y1),(S.from||Y0)+" నుండి "+(S.to||Y1)):L("all years","అన్ని సంవత్సరాలు"));
+  var what=S.ty==="all"?L("All works","అన్ని పనులు"):tname(+S.ty);
+  var h='<div class="years" role="group" aria-label="Year"><button data-year="" aria-pressed="'+(!S.from&&!S.to)+'">'+L("All years","అన్ని సంవత్సరాలు")+'</button>';
+  for(var y=Y0;y<=Y1;y++) h+='<button data-year="'+y+'" aria-pressed="'+(S.from===String(y)&&S.to===String(y))+'">'+y+"</button>";
+  h+='</div><p class="note">'+esc(what)+", "+period+", "+(S.d<0?L("all districts","అన్ని జిల్లాలు"):esc(dname(DS[S.d]))+L(" district"," జిల్లా"))+L(". Use the filters above to change what is counted.",". లెక్కింపు మార్చడానికి పై ఫిల్టర్లు ఉపయోగించండి.")+(String(Y1)===S.from?L(" "+Y1+" is incomplete."," "+Y1+" పూర్తి కాలేదు."):"")+"</p>";
+
+  var cs={}, qs=[]; WL.forEach(function(w){ var c=cs[w.c]||(cs[w.c]={c:w.c,n:0,v:0,ds:{}}); c.n++; c.v+=w.q; if(w.d>=0) c.ds[w.d]=1; if(w.q>0) qs.push(w.q); });
+  var cons=Object.keys(cs).map(function(k){return cs[k]}).sort(function(a,b){return b.v-a.v});
+  var total=sum(WL), med=median(gaps(WL));
+  function tile(label,value){ return '<div class="tile"><span>'+label+"</span><b>"+value+"</b></div>"; }
+  h+='<div class="tiles">'+tile(L("Awarded works","కేటాయించిన పనులు"),nf.format(WL.length))+tile(L("Awarded value","కేటాయించిన విలువ"),inr(total))+tile(L("Contractor names","కాంట్రాక్టర్ పేర్లు"),nf.format(cons.length))+tile(L("Typical (median) work","సాధారణ (మధ్యస్థ) పని"),qs.length?inr(median(qs)):"—")+tile(L("Median quote vs estimate","అంచనాతో మధ్యస్థ తేడా"),pct(med))+"</div>";
+
+  /* district table: every district, whatever district is selected */
+  var rows=districtStats(C.noD), k=DASH.sort, dir=DASH.dir;
+  rows.sort(function(a,b){ var x=a[k], y=b[k]; return x<y?-dir:(x>y?dir:0); });
+  var mn=0, mv=0, shownN=0; rows.forEach(function(r){ mn=Math.max(mn,r.n); mv=Math.max(mv,r.v); shownN+=r.n; });
+  var body=rows.map(function(r){
+    return '<tr'+(S.d===r.d?' class="on"':"")+'><td><button class="linkbtn" data-dd="'+r.d+'">'+esc(dname(r.name))+'</button></td><td class="num">'+nf.format(r.n)+bar(r.n,mn)+'</td><td class="num">'+inr(r.v)+bar(r.v,mv)+'</td><td class="num">'+nf.format(r.nc)+'</td><td class="num">'+inr(r.med)+'</td><td class="tc"><button class="linkbtn" data-dcon="'+r.top+'" data-dcd="'+r.d+'">'+esc(CN[r.top])+'</button><span class="sub">'+L(inr(r.topv)+" from "+plural(r.topn,"work"),inr(r.topv)+" ("+plural(r.topn,"work")+")")+'</span></td><td class="num">'+r.share.toFixed(1)+"%</td></tr>";
+  }).join("");
+  var nod=C.noD.length-shownN;
+  h+=card(L("District by district","జిల్లాల వారీగా"),L("Select a district to focus the page on it, and select it again to clear. “Top contractor” is the name with the highest awarded value in that district.","జిల్లాను ఎంచుకుంటే పేజీ ఆ జిల్లాపై దృష్టి పెడుతుంది; మళ్లీ ఎంచుకుంటే తొలగుతుంది. “అగ్ర కాంట్రాక్టర్” అంటే ఆ జిల్లాలో అత్యధిక విలువ పొందిన పేరు.")+(nod?L(" "+plural(nod,"work")+" with no known district "+(nod===1?"is":"are")+" left out."," జిల్లా తెలియని "+plural(nod,"work")+" లెక్కలో లేవు."):""),
+    rows.length?table(dhead(L("District","జిల్లా"),"name")+dhead(L("Works","పనులు"),"n","num")+dhead(L("Value","విలువ"),"v","num")+dhead(L("Contractors","కాంట్రాక్టర్లు"),"nc","num")+dhead(L("Typical work","సాధారణ పని"),"med","num")+dhead(L("Top contractor","అగ్ర కాంట్రాక్టర్"),"topv")+dhead(L("Their share","వారి వాటా"),"share","num"),body):noWorks(),"wide");
+
+  /* district by year: ignores the year filter so the pattern stays visible */
+  var cell={}, vals=[], byD={};
+  C.noY.forEach(function(w){ if(w.d<0) return; var key=w.d+"|"+w.year, o=cell[key]||(cell[key]={n:0,v:0}); o.n++; o.v+=w.q; byD[w.d]=(byD[w.d]||0)+(DASH.heat==="n"?1:w.q); });
+  Object.keys(cell).forEach(function(key){ vals.push(cell[key][DASH.heat]); });
+  var shade=classes(vals);
+  var hh="<th>"+L("District","జిల్లా")+"</th>"; for(var y2=Y0;y2<=Y1;y2++) hh+='<th class="num"><button data-year="'+y2+'">'+y2+"</button></th>";
+  var hb=Object.keys(byD).map(Number).sort(function(a,b){return byD[b]-byD[a]}).map(function(d){
+    var tr='<tr'+(S.d===d?' class="on"':"")+'><td><button class="linkbtn" data-dd="'+d+'">'+esc(dname(DS[d]))+"</button></td>";
+    for(var y=Y0;y<=Y1;y++){
+      var o=cell[d+"|"+y];
+      tr+=o?'<td class="hm s'+shade(o[DASH.heat])+(S.from===String(y)&&S.to===String(y)?" col":"")+'" title="'+esc(dname(DS[d]))+", "+y+": "+plural(o.n,"work")+", "+inr(o.v)+'">'+(DASH.heat==="n"?nf.format(o.n):(o.v<1e7?"<1":nf.format(Math.round(o.v/1e7))))+"</td>":'<td class="hm">–</td>';
+    }
+    return tr+"</tr>";
+  }).join("");
+  var toggle='<div class="seg" role="group" aria-label="Show"><button data-heat="n" aria-pressed="'+(DASH.heat==="n")+'">'+L("Number of works","పనుల సంఖ్య")+'</button><button data-heat="v" aria-pressed="'+(DASH.heat==="v")+'">'+L("Value in ₹ crore","విలువ (₹ కోట్లు)")+'</button></div>';
+  h+=card(L("Year by year","సంవత్సరాల వారీగా"),L("A stronger shade means more. "+Y1+" is incomplete.","ముదురు రంగు అంటే ఎక్కువ. "+Y1+" పూర్తి కాలేదు."),toggle+table(hh,hb),"wide");
+
+  var maxc=cons.length?cons[0].v:0;
+  h+=card(L("Top 10 contractors by value","విలువ ప్రకారం అగ్ర 10 కాంట్రాక్టర్లు"),S.d<0?L("Across the whole state.","రాష్ట్రం మొత్తం మీద."):L("In "+esc(DS[S.d])+" district.",esc(dname(DS[S.d]))+" జిల్లాలో."),table("<th>"+L("Contractor","కాంట్రాక్టర్")+"</th><th class=\"num\">"+L("Works","పనులు")+"</th><th class=\"num\">"+L("Value","విలువ")+"</th><th class=\"num\">"+L("Districts","జిల్లాలు")+"</th>",
+    cons.slice(0,10).map(function(c){ return '<tr><td><button class="linkbtn" data-cpick="'+c.c+'" data-go="works">'+esc(CN[c.c])+"</button>"+bar(c.v,maxc)+'</td><td class="num">'+nf.format(c.n)+'</td><td class="num">'+inr(c.v)+'</td><td class="num">'+Object.keys(c.ds).length+"</td></tr>"; }).join("")));
+
+  var big=WL.slice().sort(function(a,b){return b.q-a.q}).slice(0,10);
+  h+=card(L("10 largest works","10 అతిపెద్ద పనులు"),L("Select a tender ID to open the record.","రికార్డు తెరవడానికి టెండర్ ఐడిని ఎంచుకోండి."),table("<th>"+L("Work","పని")+"</th><th class=\"num\">"+L("Value","విలువ")+"</th><th>"+L("Tender ID","టెండర్ ఐడి")+"</th>",
+    big.map(function(w){ return '<tr><td><span class="wt">'+esc(w.text)+'</span><span class="sub">'+w.year+(w.d>=0?", "+esc(dname(DS[w.d])):"")+", "+esc(CN[w.c])+'</span></td><td class="num">'+money(w.q)+'</td><td><button class="linkbtn" data-tender="'+w.id+'">'+w.id+"</button></td></tr>"; }).join("")));
+
+  var sz=SIZES.map(function(){return {n:0,v:0}}), gb=GAPS.map(function(){return {n:0,v:0}}), gn=0;
+  WL.forEach(function(w){
+    if(w.q>0){ var i=0; while(w.q>=SIZES[i][0]) i++; sz[i].n++; sz[i].v+=w.q; }
+    if(w.gap!==null){ var j=gapBucket(w.gap); gb[j].n++; gb[j].v+=w.q; gn++; }
+  });
+  function share(a,b){ return b?(a/b*100).toFixed(1)+"%":"—"; }
+  h+=card(L("How big the works are","పనుల పరిమాణం"),L("Share of works and share of money in each size band.","ప్రతి పరిమాణ శ్రేణిలో పనుల వాటా, విలువ వాటా."),table("<th>"+L("Size of winning quote","గెలిచిన బిడ్ పరిమాణం")+"</th><th class=\"num\">"+L("Share of works","పనుల వాటా")+"</th><th class=\"num\">"+L("Share of value","విలువ వాటా")+"</th>",
+    sz.map(function(s,i){ return "<tr><td>"+L(SIZES[i][1],SIZES[i][2])+'</td><td class="num">'+share(s.n,qs.length)+bar(s.n,qs.length)+'</td><td class="num">'+share(s.v,total)+bar(s.v,total)+"</td></tr>"; }).join("")));
+  h+=card(L("Winning quote against the estimate","అంచనాతో పోలిస్తే గెలిచిన బిడ్"),L("A low or high quote says nothing by itself about quality or fairness.","తక్కువ లేదా ఎక్కువ బిడ్ మాత్రమే నాణ్యత లేదా న్యాయం గురించి ఏమీ చెప్పదు."),table("<th>"+L("Quote compared with estimate","అంచనాతో పోలిక")+"</th><th class=\"num\">"+L("Works","పనులు")+"</th><th class=\"num\">"+L("Share","వాటా")+"</th>",
+    gb.map(function(s,i){ return "<tr><td>"+L(GAPS[i][0],GAPS[i][1])+'</td><td class="num">'+nf.format(s.n)+'</td><td class="num">'+share(s.n,gn)+bar(s.n,gn)+"</td></tr>"; }).join("")));
+  $("#p-dash").innerHTML='<div class="dash">'+h+"</div>";
+}
+
+/* ---------- map ---------- */
+var COS=0.961, LON0=76.6, LATT=19.4, K=1000;
+var DISTRICT_ZOOM=3.2*COS*K, MAXDOTS=350;
+function X(lon){return (lon-LON0)*COS*K}
+function Y(lat){return (LATT-lat)*K}
+var mapEl=$("#map"), V={cx:X(80.75),cy:Y(15.9),w:8.4*COS*K};
+function ringPath(r){ var d="M"; for(var i=0;i<r.length;i++){ d+=(i?"L":"")+X(r[i][0]).toFixed(1)+" "+Y(r[i][1]).toFixed(1)+" "; } return d+"Z"; }
+var SHORT={"YSR":"YSR Kadapa","Sri Potti Sriramulu Nellore":"Nellore"};
+var DGEO={};   /* district index -> {x, y, box:[lon0,lon1,lat0,lat1], path} */
+/* five shade classes with about the same number of values in each */
+function classes(values){
+  var a=values.slice().sort(function(x,y){return x-y});
+  var cut=[0.2,0.4,0.6,0.8].map(function(q){return a[Math.floor(q*a.length)]});
+  return function(v){ var i=1; while(i<5&&v>=cut[i-1]) i++; return i; };
+}
+(function buildStatic(){
+  var h='<rect class="sea" x="-9000" y="-9000" width="28000" height="26000"/><g>';
+  GEO.oth.forEach(function(f){ f.r.forEach(function(r){ h+='<path class="land-out" d="'+ringPath(r)+'"/>'; }); });
+  h+="</g><g>";
+  GEO.ap.forEach(function(f){
+    var best=null,ba=0,box=[999,-999,999,-999],d=DS.indexOf(SHORT[f.n]||f.n),path="";
+    f.r.forEach(function(r){
+      var seg=ringPath(r); path+=seg;
+      h+='<path class="land" data-dist="'+d+'" d="'+seg+'"/>';
+      var a=0,cx=0,cy=0;
+      for(var i=0,j=r.length-1;i<r.length;j=i++){
+        var k=r[j][0]*r[i][1]-r[i][0]*r[j][1]; a+=k; cx+=(r[j][0]+r[i][0])*k; cy+=(r[j][1]+r[i][1])*k;
+        box=[Math.min(box[0],r[i][0]),Math.max(box[1],r[i][0]),Math.min(box[2],r[i][1]),Math.max(box[3],r[i][1])];
+      }
+      if(Math.abs(a)>ba){ ba=Math.abs(a); best=[cx/(3*a),cy/(3*a)]; }
+    });
+    if(d>=0&&best) DGEO[d]={x:X(best[0]),y:Y(best[1]),box:box,path:path};
+  });
+  h+='</g><g id="dyn"></g>';
+  mapEl.innerHTML=h;
+})();
+function vbRect(){ var r=mapEl.getBoundingClientRect(); var ar=(r.height&&r.width)?r.height/r.width:0.8; return {x:V.cx-V.w/2,y:V.cy-V.w*ar/2,w:V.w,h:V.w*ar,px:r.width||600,py:r.height||480}; }
+function fitBox(lon0,lon1,lat0,lat1,pad){
+  var vr=vbRect(), ar=vr.h/vr.w;
+  V.cx=X((lon0+lon1)/2); V.cy=Y((lat0+lat1)/2);
+  V.w=Math.max(X(lon1)-X(lon0),(Y(lat0)-Y(lat1))/ar,230)*pad;
+}
+var raf=0;
+function schedule(){ if(raf) return; raf=requestAnimationFrame(function(){raf=0;renderMap();}); }
+function legsFor(list){
+  var out=[];
+  list.forEach(function(s){ var pl=GR[s.g].places; for(var i=0;i<pl.length-1;i++){ out.push({a:pl[i],b:pl[i+1],g:s.g}); } });
+  return out;
+}
+function curve(pa,pb){
+  var a=Math.min(pa,pb), b=Math.max(pa,pb);
+  var ax=X(PL[a][1]),ay=Y(PL[a][0]),bx=X(PL[b][1]),by=Y(PL[b][0]), dx=bx-ax, dy=by-ay;
+  var cx=(ax+bx)/2-dy*0.16, cy=(ay+by)/2+dx*0.16;
+  return "M"+ax.toFixed(1)+" "+ay.toFixed(1)+"Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+bx.toFixed(1)+" "+by.toFixed(1);
+}
+function clash(used,rc){ return used.some(function(u){return rc.x<u.x+u.w&&rc.x+rc.w>u.x&&rc.y<u.y+u.h&&rc.y+rc.h>u.y}); }
+function mapText(x,y,k,t,o){
+  return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'"'+(o.mid?' text-anchor="middle"':"")+' font-size="'+((o.size||12)*k).toFixed(2)+'" fill="var(--'+(o.ink||"ink")+')" stroke="var(--halo)" stroke-width="'+(3.4*k).toFixed(2)+'" paint-order="stroke" pointer-events="none" style="font-family:var(--font-body);font-weight:'+(o.weight||500)+'">'+esc(t)+"</text>";
+}
+var LAND=Array.prototype.slice.call(mapEl.querySelectorAll("path[data-dist]"));
+function renderMap(){
+  var vr=vbRect(); mapEl.setAttribute("viewBox",vr.x+" "+vr.y+" "+vr.w+" "+vr.h);
+  var k=vr.w/vr.px, used=[], h="";
+  var overview=V.w>DISTRICT_ZOOM && S.pl<0 && S.g<0;
+  $("#mapbox").classList.toggle("dview",overview);
+  var shade=overview?classes(Object.keys(C.dc).map(function(d){return C.dc[d].n})):null;
+  LAND.forEach(function(p){
+    var o=overview&&C.dc[p.getAttribute("data-dist")];
+    p.style.fill=o?"var(--s"+shade(o.n)+")":"";
+    p.style.cursor=overview?"pointer":"";
+  });
+  if(overview){
+    if(S.d>=0&&DGEO[S.d]) h+='<path d="'+DGEO[S.d].path+'" fill="none" stroke="var(--hi)" stroke-width="3.5" vector-effect="non-scaling-stroke" pointer-events="none"/>';
+    Object.keys(C.dc).map(Number).filter(function(d){return DGEO[d]}).sort(function(a,b){return C.dc[b].n-C.dc[a].n}).forEach(function(d){
+      var nm=dname(DS[d]), g=DGEO[d], px=(g.x-vr.x)/k, py=(g.y-vr.y)/k, wpx=nm.length*(LANG==="te"?7.5:6);
+      [2,1].some(function(lines){ /* name and count, or only the name when space is tight */
+        var rc={x:px-wpx/2,y:py-11,w:wpx,h:lines*13};
+        if(clash(used,rc)) return false;
+        used.push(rc);
+        h+=mapText(g.x,g.y,k,nm,{mid:true,size:11,weight:600});
+        if(lines===2) h+=mapText(g.x,g.y+13*k,k,nf.format(C.dc[d].n),{mid:true,size:11});
+        return true;
+      });
+    });
+    $("#dyn").innerHTML=h;
+    return;
+  }
+  var active=[], related={};
+  if(S.g>=0){
+    active=C.gsNoP.filter(function(s){return s.g===S.g});
+    GR[S.g].places.forEach(function(p){related[p]=1});
+  } else if(S.pl>=0){
+    active=C.gsNoP.filter(function(s){var pl=GR[s.g].places; return pl.length>=2&&pl.indexOf(S.pl)>=0});
+    active.forEach(function(s){GR[s.g].places.forEach(function(p){related[p]=1})}); related[S.pl]=1;
+  }
+  var legH="",hitH="", sel=S.g>=0;
+  legsFor(active).forEach(function(l){
+    var d=curve(l.a,l.b);
+    if(sel) legH+='<path d="'+d+'" fill="none" stroke="var(--casing)" stroke-width="6" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="var(--hi)" stroke-width="3.6" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    else legH+='<path d="'+d+'" fill="none" stroke="var(--casing)" stroke-width="2.8" stroke-dasharray="1 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+    hitH+='<path d="'+d+'" fill="none" stroke="transparent" stroke-width="16" vector-effect="non-scaling-stroke" data-g="'+l.g+'" style="cursor:pointer"/>';
+  });
+  var shown=Object.keys(C.pc).map(Number).filter(function(p){
+    var px=(X(PL[p][1])-vr.x)/k, py=(Y(PL[p][0])-vr.y)/k;
+    return px>-30&&px<vr.px+30&&py>-30&&py<vr.py+30;
+  });
+  var weight=function(p){ return S.pl===p?3:(related[p]?2:1); };
+  shown.sort(function(a,b){return weight(b)-weight(a)||C.pc[b].n-C.pc[a].n});
+  var most2=shown.reduce(function(m,p){return Math.max(m,C.pc[p].n)},1), any=S.pl>=0||S.g>=0, dotH="", cen="", labs="", badH="";
+  var radius=function(p){ return 4+Math.sqrt(C.pc[p].n/most2)*12; };
+  /* only the busiest places get a dot, with a wide gap between dots and a small budget;
+     both relax as you zoom in. The selected place and its connections always show. */
+  /* spacing is in screen pixels, so zooming in spreads places apart and more of them qualify */
+  var gap=44, budget=Math.max(10,Math.min(48,Math.round(vr.px*vr.py/15000)));
+  var placed=[], held=[], total=shown.length;
+  shown=shown.filter(function(p){
+    var x=X(PL[p][1])/k, y=Y(PL[p][0])/k, r=radius(p);
+    if(weight(p)<2){
+      if(placed.length>=budget){ held.push(p); return false; }
+      for(var i=0;i<placed.length;i++){ var o=placed[i], dx=o.x-x, dy=o.y-y, m=o.r+r+gap; if(dx*dx+dy*dy<m*m){ held.push(p); return false; } }
+    }
+    placed.push({x:x,y:y,r:r,p:p}); return true;
+  });
+  /* count each held-back place on the nearest dot, shown as a numbered badge */
+  var extra={};
+  held.forEach(function(p){
+    var x=X(PL[p][1])/k, y=Y(PL[p][0])/k, best=null, bd=Infinity;
+    placed.forEach(function(o){ var dx=o.x-x, dy=o.y-y, dd=dx*dx+dy*dy; if(dd<bd){ bd=dd; best=o.p; } });
+    if(best!==null) extra[best]=(extra[best]||0)+1;
+  });
+  var more=total-shown.length;
+  $("#hidden-note").textContent=more?L(plural(more,"smaller place")+" hidden in the numbered badges. Zoom in, or select a badge, to see "+(more===1?"it.":"them."),plural(more,"smaller place")+" సంఖ్య బ్యాడ్జ్‌లలో దాగి ఉన్నాయి. చూడటానికి జూమ్ చేయండి లేదా బ్యాడ్జ్‌ను ఎంచుకోండి."):"";
+  Object.keys(extra).forEach(function(q){
+    q=+q; if(extra[q]<2) return; var n=extra[q], t="+"+nf.format(n), r=radius(q), x=X(PL[q][1]), y=Y(PL[q][0]);
+    var bw=t.length*6.2+9, bh=16, bx=x-(r*0.7+bw-6)*k, by=y-(r*0.7+bh-4)*k, dim=any&&!related[q];
+    used.push({x:(bx-vr.x)/k,y:(by-vr.y)/k,w:bw,h:bh});
+    badH+='<g data-zoom="'+q+'" data-n="'+n+'" style="cursor:pointer" opacity="'+(dim?0.35:1)+'"><rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+(bw*k).toFixed(2)+'" height="'+(bh*k).toFixed(2)+'" rx="'+(bh/2*k).toFixed(2)+'" fill="var(--panel)" stroke="var(--road)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>'+
+      '<text x="'+(bx+bw/2*k).toFixed(1)+'" y="'+(by+11.6*k).toFixed(1)+'" text-anchor="middle" font-size="'+(10.5*k).toFixed(2)+'" fill="var(--road)" pointer-events="none" style="font-family:var(--font-body);font-weight:700">'+t+"</text></g>";
+  });
+  /* draw big dots first so small ones stay clickable */
+  shown.slice().sort(function(a,b){return C.pc[b].n-C.pc[a].n}).forEach(function(p){
+    var r=radius(p), x=X(PL[p][1]), y=Y(PL[p][0]);
+    var isSel=S.pl===p, isRel=!!related[p]&&!isSel, dim=any&&!related[p];
+    dotH+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(r*k).toFixed(2)+'" fill="'+(isSel?"var(--hi)":"var(--road)")+'" fill-opacity="'+(isSel?0.95:(isRel?0.7:(dim?0.1:0.3)))+'" stroke="'+(isSel?"var(--casing)":"var(--road)")+'" stroke-opacity="'+(dim?0.3:0.95)+'" stroke-width="'+(isSel?2.4:1.5)+'" '+(PL[p][4]?'stroke-dasharray="3 2" ':"")+'vector-effect="non-scaling-stroke" data-p="'+p+'" style="cursor:pointer"/>';
+    cen+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1.5*k).toFixed(2)+'" fill="'+(isSel?"var(--casing)":"var(--road)")+'" opacity="'+(dim?0.3:1)+'" pointer-events="none"/>';
+  });
+  shown.forEach(function(p){
+    var w=any&&!related[p]?0:weight(p), r=radius(p), x=X(PL[p][1]), y=Y(PL[p][0]), t=PL[p][2];
+    var rc={x:(x-vr.x)/k+r+3,y:(y-vr.y)/k-9,w:t.length*6.8+6,h:14};
+    if(clash(used,rc)&&w<2) return;
+    used.push(rc);
+    labs+=mapText(x+(r+4)*k,y+4*k,k,t,{weight:w>=2?600:500});
+  });
+  $("#dyn").innerHTML=legH+hitH+dotH+cen+badH+labs;
+}
+function renderMapInfo(){
+  var h="";
+  if(S.g>=0){
+    var s=groupStats(C.base).filter(function(x){return x.g===S.g})[0];
+    h="<b>"+esc(GR[S.g].name)+"</b><br>"+(s?plural(s.n,"work")+", "+inr(s.sum)+". ":"")+(GR[S.g].places.length>1?L("The dotted line joins the places named in the tender. It is not the path of the road.","చుక్కల గీత టెండర్‌లో పేర్కొన్న ప్రాంతాలను కలుపుతుంది. ఇది రోడ్డు అసలు మార్గం కాదు."):(isMapped(S.g)?L("Shown at the place named in the tender.","టెండర్‌లో పేర్కొన్న ప్రాంతం వద్ద చూపబడింది."):L("No place could be read, so it is not on the map.","ప్రాంతం చదవలేకపోయాం, కాబట్టి మ్యాప్‌లో లేదు.")));
+  } else if(S.pl>=0){
+    var o=C.pc[S.pl]||{n:0,sum:0};
+    var cg=C.gsNoP.filter(function(s){var pl=GR[s.g].places; return pl.length>=2&&pl.indexOf(S.pl)>=0}).sort(function(a,b){return b.n-a.n});
+    var here=groupStats(C.base).sort(function(a,b){return b.n-a.n});
+    var list=cg.length?cg:here;
+    h="<b>"+esc(PL[S.pl][2])+"</b> ("+esc(dname(DS[PL[S.pl][3]]))+"): "+plural(o.n,"work")+", "+inr(o.sum)+". "+(cg.length?L("Dotted lines go to places it is connected with. Select one to see its works:","చుక్కల గీతలు దీనితో కలిసిన ప్రాంతాలకు వెళ్తాయి. పనులు చూడటానికి ఒకదాన్ని ఎంచుకోండి:"):(list.length?L("Select to see works:","పనులు చూడటానికి ఎంచుకోండి:"):""));
+    list.slice(0,4).forEach(function(s){ h+='<button data-pick="'+s.g+'">'+esc(GR[s.g].name)+" ("+plural(s.n,"work")+")</button>"; });
+  } else if(S.d>=0){
+    var d=C.dc[S.d]||{n:0,sum:0};
+    h="<b>"+esc(dname(DS[S.d]))+L(" district"," జిల్లా")+"</b>: "+plural(d.n,"work")+", "+inr(d.sum)+". "+L("Select a dot to see a place.","ఒక ప్రాంతం చూడటానికి చుక్కను ఎంచుకోండి.");
+  }
+  info(h);
+}
+function setPreset(){
+  fitBox(76.75,84.8,12.6,19.15,vbRect().px<500?1.14:1.02);
+  Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){b.setAttribute("aria-pressed","true")});
+  schedule();
+}
+function clearPreset(){ Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){b.setAttribute("aria-pressed","false")}); }
+function zoomBy(f,cxp,cyp){
+  var vr=vbRect(), wx=vr.x+(cxp==null?vr.px/2:cxp)/vr.px*vr.w, wy=vr.y+(cyp==null?vr.py/2:cyp)/vr.py*vr.h;
+  var nw=Math.max(120,Math.min(14000,V.w*f)), r=nw/V.w;
+  V.cx=wx-(wx-V.cx)*r; V.cy=wy-(wy-V.cy)*r; V.w=nw; clearPreset(); schedule();
+}
+function fitPoints(keys,centre){
+  if(!keys.length) return;
+  var la=keys.map(function(p){return PL[p][0]}), lo=keys.map(function(p){return PL[p][1]});
+  var box=[Math.min.apply(null,lo),Math.max.apply(null,lo),Math.min.apply(null,la),Math.max.apply(null,la)];
+  if(centre!==undefined){ /* keep the selected place in the middle */
+    var x=PL[centre][1], y=PL[centre][0], dx=Math.max(box[1]-x,x-box[0]), dy=Math.max(box[3]-y,y-box[2]);
+    box=[x-dx,x+dx,y-dy,y+dy];
+  }
+  fitBox(box[0],box[1],box[2],box[3],1.4);
+  V.w=Math.max(300,Math.min(V.w,DISTRICT_ZOOM*2.8));
+  var vr=vbRect(); V.cy+=vr.h*0.1; /* the info box sits over the bottom of the map */
+  clearPreset();
+}
+function fitDistrict(d){
+  if(!DGEO[d]) return;
+  var b=DGEO[d].box; fitBox(b[0],b[1],b[2],b[3],1.1); V.w=Math.min(V.w,DISTRICT_ZOOM); clearPreset();
+}
+function setFull(on){
+  var mb=$("#mapbox");
+  if(mb.classList.contains("full")===on) return;
+  var whole=$("#presets button").getAttribute("aria-pressed")==="true";
+  mb.classList.toggle("full",on); $(".mapcol").classList.toggle("full",on);
+  $("#full").setAttribute("aria-pressed",String(on));
+  $("#full").setAttribute("aria-label",on?L("Leave full screen","పూర్తి స్క్రీన్ నుండి బయటకు"):L("Full screen map","పూర్తి స్క్రీన్ మ్యాప్"));
+  $("#full").title=$("#full").getAttribute("aria-label");
+  document.body.style.overflow=on?"hidden":"";
+  if(on&&mb.requestFullscreen){ var p=mb.requestFullscreen(); if(p&&p.catch) p.catch(function(){}); }
+  if(!on&&document.fullscreenElement) document.exitFullscreen();
+  setTimeout(function(){ if(whole) setPreset(); else schedule(); },120);
+}
+$("#full").addEventListener("click",function(){ setFull(!$("#mapbox").classList.contains("full")); });
+document.addEventListener("fullscreenchange",function(){ if(!document.fullscreenElement) setFull(false); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") setFull(false); });
+$("#zin").addEventListener("click",function(){zoomBy(0.7)});
+$("#zout").addEventListener("click",function(){zoomBy(1.4)});
+$("#presets").addEventListener("click",function(e){ if(e.target.closest("button")) setPreset(); });
+mapEl.addEventListener("wheel",function(e){ e.preventDefault(); var r=mapEl.getBoundingClientRect(); zoomBy(e.deltaY<0?0.85:1.18,e.clientX-r.left,e.clientY-r.top); },{passive:false});
+var drag=null, moved=false;
+mapEl.addEventListener("pointerdown",function(e){ if(e.button>0) return; drag={x:e.clientX,y:e.clientY}; moved=false; });
+window.addEventListener("pointermove",function(e){
+  if(!drag) return;
+  var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!moved&&Math.abs(dx)+Math.abs(dy)<5) return;
+  moved=true; mapEl.classList.add("drag"); $("#tip").style.display="none";
+  var vr=vbRect(), k=vr.w/vr.px; V.cx-=dx*k; V.cy-=dy*k; drag={x:e.clientX,y:e.clientY}; clearPreset(); schedule();
+});
+window.addEventListener("pointerup",function(){ drag=null; mapEl.classList.remove("drag"); setTimeout(function(){moved=false},0); });
+var tip=$("#tip"), box=$("#mapbox");
+var HIT="[data-g],[data-p],[data-dist],[data-zoom]";
+function hitAt(e){ var t=e.target.closest(HIT); return t&&t.hasAttribute("data-dist")&&!box.classList.contains("dview")?null:t; }
+mapEl.addEventListener("pointermove",function(e){
+  if(drag&&moved) return;
+  var t=hitAt(e);
+  if(!t){ tip.style.display="none"; return; }
+  var html="";
+  if(t.dataset.zoom!==undefined){
+    html="<b>"+plural(+t.dataset.n,"more place")+"</b>"+L("near "+esc(PL[+t.dataset.zoom][2]),esc(PL[+t.dataset.zoom][2])+" దగ్గర")+"<br>"+L("Select to zoom in","దగ్గరగా చూడటానికి ఎంచుకోండి");
+  } else if(t.dataset.dist!==undefined){
+    var d=+t.dataset.dist, c=C.dc[d]||{n:0,sum:0};
+    html="<b>"+esc(dname(DS[d]))+L(" district"," జిల్లా")+"</b>"+plural(c.n,"work")+", "+inr(c.sum)+"<br>"+L("Select to zoom in","దగ్గరగా చూడటానికి ఎంచుకోండి");
+  } else if(t.dataset.p!==undefined){
+    var p=+t.dataset.p, o=C.pc[p]||{n:0,sum:0};
+    html="<b>"+esc(PL[p][2])+"</b>"+plural(o.n,"work")+", "+inr(o.sum)+"<br>"+esc(dname(DS[PL[p][3]]))+L(" district"," జిల్లా")+"<br>"+L("Select to see its roads","దాని రోడ్లు చూడటానికి ఎంచుకోండి");
+  } else {
+    html="<b>"+esc(GR[+t.dataset.g].name)+"</b>"+L("Select to see its works","దాని పనులు చూడటానికి ఎంచుకోండి");
+  }
+  tip.innerHTML=html; tip.style.display="block";
+  var r=box.getBoundingClientRect(), x=e.clientX-r.left+14, y=e.clientY-r.top+14;
+  if(x>r.width-250) x=e.clientX-r.left-250; if(y>r.height-90) y=e.clientY-r.top-80;
+  tip.style.left=Math.max(4,x)+"px"; tip.style.top=Math.max(4,y)+"px";
+});
+mapEl.addEventListener("pointerleave",function(){tip.style.display="none"});
+mapEl.addEventListener("click",function(e){
+  if(moved) return;
+  var t=hitAt(e);
+  if(!t) return;
+  tip.style.display="none";
+  if(t.dataset.zoom!==undefined){ var zp=+t.dataset.zoom; V.cx=X(PL[zp][1]); V.cy=Y(PL[zp][0]); V.w=Math.max(120,V.w*0.45); clearPreset(); schedule(); }
+  else if(t.dataset.dist!==undefined) selectDistrict(+t.dataset.dist);
+  else if(t.dataset.p!==undefined){ if(S.pl===+t.dataset.p) clearPlace(); else selectPlace(+t.dataset.p); }
+  else pickGroup(+t.dataset.g);
+});
+function info(h){ var el=$("#mapinfo"); el.innerHTML=h; el.style.display=h?"block":"none"; }
+if(window.ResizeObserver) new ResizeObserver(schedule).observe(box);
+
+/* ---------- search suggestions (typo tolerant) ---------- */
+var KL={district:["district","జిల్లా"],place:["place","ప్రాంతం"],road:["road","రోడ్డు"],contractor:["contractor","కాంట్రాక్టర్"]}, KR={district:0,place:1,road:2,contractor:3};
+var VOC=[], TOK={};
+(function buildVocab(){
+  var cP={},cG={},cC={},cD={};
+  W.forEach(function(w){ w.pl.forEach(function(p){cP[p]=(cP[p]||0)+1}); if(w.g>=0) cG[w.g]=(cG[w.g]||0)+1; cC[w.c]=(cC[w.c]||0)+1; if(w.d>=0) cD[w.d]=(cD[w.d]||0)+1; });
+  var STOP={"r&b":1,"section":1,"maintenance":1,"road":1,"the":1,"and":1,"via":1,"shri":1,"sri":1,"smt":1,"constructions":1,"construction":1,"enterprises":1,"company":1,"works":1,"district":1};
+  function toks(s){ return s.toLowerCase().replace(/[^a-z0-9\s\.]/g," ").split(/\s+/).filter(function(x){return x.length>=3&&!STOP[x]}); }
+  function add(e,t){ var i=VOC.push(e)-1; t.forEach(function(x){ var a=TOK[x]||(TOK[x]=[]); if(a[a.length-1]!==i) a.push(i); }); }
+  DS.forEach(function(n,i){ add({k:"district",id:i,label:n,n:cD[i]||0},toks(n).concat(DTE[n]?DTE[n].split(/\s+/).filter(function(x){return x.length>=2}):[])); });
+  PL.forEach(function(p,i){ var t=toks(p[2]); p[5].forEach(function(a){t=t.concat(toks(a))}); add({k:"place",id:i,label:p[2],sub:DS[p[3]],n:cP[i]||0},t); });
+  GR.forEach(function(g,i){ if(cG[i]) add({k:"road",id:i,label:g.name,n:cG[i]},toks(g.name)); });
+  CN.forEach(function(c,i){ add({k:"contractor",id:i,label:c,n:cC[i]||0},toks(c)); });
+})();
+function lev(a,b){
+  var m=a.length,n=b.length,d=[],i,j; if(!m) return n; if(!n) return m;
+  for(i=0;i<=m;i++){ d[i]=[i]; } for(j=0;j<=n;j++){ d[0][j]=j; }
+  for(i=1;i<=m;i++){ for(j=1;j<=n;j++){
+    var c=a.charAt(i-1)===b.charAt(j-1)?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1)) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  } }
+  return d[m][n];
+}
+function tscore(q,w){
+  if(w.indexOf(q)===0) return 0;
+  var L=q.length; if(L<3) return 99;
+  if(w.indexOf(q)>0) return 2.5;
+  if(q.charAt(0)!==w.charAt(0)&&q.charAt(1)!==w.charAt(0)) return 99;
+  var md=L<=4?1:(L<=7?2:3), best=99;
+  for(var l=L-1;l<=L+1;l++){ if(l>=2&&l<=w.length){ var d=lev(q,w.slice(0,l)); if(d<best) best=d; } }
+  if(best<=md) return 0.5+best*0.5;
+  if(Math.abs(w.length-L)<=md){ var dw=lev(q,w); if(dw<=md) return 1.5+dw*0.5; }
+  return 99;
+}
+function suggest(q){
+  var qs=(q||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!qs.length||qs.join("").length<2) return [];
+  var total=null;
+  qs.forEach(function(t){
+    var m=new Map();
+    for(var w in TOK){ var s=tscore(t,w); if(s<99) TOK[w].forEach(function(i){ if(!m.has(i)||m.get(i)>s) m.set(i,s); }); }
+    if(!total) total=m;
+    else { var both=new Map(); total.forEach(function(s,i){ if(m.has(i)) both.set(i,s+m.get(i)); }); total=both; }
+  });
+  var res=[];
+  /* closer spelling first, but a much busier match can outrank a rare exact one */
+  total.forEach(function(s,i){ var e=VOC[i]; res.push({e:e,s:s/qs.length-0.4*Math.log10(1+e.n)}); });
+  res.sort(function(a,b){return a.s-b.s||b.e.n-a.e.n||KR[a.e.k]-KR[b.e.k]});
+  var out=[],per={},seen={};
+  for(var i=0;i<res.length&&out.length<8;i++){
+    var e=res[i].e, k=e.k, same=k+"|"+e.label+"|"+(e.sub||"");
+    per[k]=per[k]||0; if(per[k]>=4||seen[same]) continue; seen[same]=1; per[k]++; out.push(e);
+  }
+  return out;
+}
+var sugEl=$("#sug"), sugList=[], sugIdx=-1;
+function sugLabel(e){ return e.k==="district"?dname(e.label):e.label; }
+function hideSug(){ sugEl.hidden=true; $("#q").setAttribute("aria-expanded","false"); $("#q").removeAttribute("aria-activedescendant"); sugIdx=-1; }
+function showSug(){
+  sugList=suggest($("#q").value); sugIdx=-1;
+  if(!sugList.length){ hideSug(); return; }
+  sugEl.innerHTML=sugList.map(function(e,i){ return '<li role="option" id="sg'+i+'" data-i="'+i+'" aria-selected="false"><span>'+esc(sugLabel(e))+'</span><span class="sk">'+L(KL[e.k][0],KL[e.k][1])+(e.sub?L(" in "+esc(e.sub),", "+esc(dname(e.sub))):"")+(e.n?", "+plural(e.n,"work"):"")+"</span></li>"; }).join("");
+  sugEl.hidden=false; $("#q").setAttribute("aria-expanded","true");
+}
+function markSug(){
+  Array.prototype.forEach.call(sugEl.children,function(li,i){ li.setAttribute("aria-selected",i===sugIdx?"true":"false"); });
+  if(sugIdx>=0) $("#q").setAttribute("aria-activedescendant","sg"+sugIdx);
+}
+function chooseSug(e){
+  hideSug();
+  $("#q").value=""; S.q="";
+  if(e.k==="district") selectDistrict(e.id);
+  else if(e.k==="place") selectPlace(e.id);
+  else if(e.k==="road") { S.pl=-1; setDistrict(-1); pickGroup(e.id); }
+  else { S.c=e.id; S.tab="works"; S.page=0; S.open=null; refresh(); }
+}
+
+/* ---------- actions ---------- */
+function setDistrict(d){ S.d=d; $("#dist").value=d<0?"":String(d); }
+function selectDistrict(d){
+  setDistrict(d); S.pl=-1; S.g=-1; S.page=0; S.rlimit=40; S.open=null;
+  if(d<0) setPreset(); else fitDistrict(d);
+  refresh();
+}
+function selectPlace(p){
+  if(S.d>=0&&S.d!==PL[p][3]) setDistrict(-1);
+  S.pl=p; S.g=-1; S.tab="roads"; S.page=0; S.rlimit=40; S.open=null;
+  compute();
+  var conn={}; conn[p]=1;
+  C.gsNoP.forEach(function(s){ var pl=GR[s.g].places; if(pl.indexOf(p)>=0) pl.forEach(function(x){conn[x]=1}); });
+  fitPoints(Object.keys(conn).map(Number),p); refresh();
+}
+function clearPlace(){ S.pl=-1; S.g=-1; S.page=0; if(S.d>=0) fitDistrict(S.d); else setPreset(); refresh(); }
+function pickGroup(g){
+  S.g=g; S.tab="works"; S.page=0; S.open=null; fitPoints(GR[g].places); refresh();
+}
+function setTab(t){
+  S.tab=t;
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){ b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false"); });
+  ["roads","works","cons","trends"].forEach(function(n){ $("#p-"+n).hidden=(n!==t); });
+  var dash=S.view==="dash";
+  $(".grid").hidden=dash; $("#dashview").hidden=!dash;
+  Array.prototype.forEach.call(document.querySelectorAll(".views button"),function(b){ b.setAttribute("aria-pressed",String(b.dataset.view===S.view)); });
+}
+function refresh(){
+  compute(); renderSummary(); setTab(S.tab);
+  if(S.view==="dash"){ renderDash(); return; }
+  if(S.tab==="roads") renderRoads();
+  if(S.tab==="works") renderWorks();
+  if(S.tab==="cons") renderCons();
+  if(S.tab==="trends") renderTrends();
+  renderMap(); renderMapInfo();
+}
+
+/* ---------- events ---------- */
+(function init(){
+  function opt(sel,v,t){ $(sel).insertAdjacentHTML("beforeend",'<option value="'+v+'">'+esc(t)+"</option>"); }
+  for(var y=Y0;y<=Y1;y++){ opt("#from",y,y); opt("#to",y,y); }
+  DS.forEach(function(n,i){ opt("#dist",i,n); });
+  OF.map(function(n,i){return [n,i]}).sort(function(a,b){return a[0].localeCompare(b[0])}).forEach(function(o){ opt("#off",o[1],o[0]); });
+  applyLang();
+  document.querySelector(".lang").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||b.dataset.lang===LANG) return; LANG=b.dataset.lang; try{ localStorage.setItem("wbr-lang",LANG); }catch(er){} hideSug(); applyLang(); refresh(); });
+  $("#mapreset").addEventListener("click",function(){ $("#reset").click(); S.ty="all"; $("#ty").value="all"; refresh(); });
+  var timer=0, qi=$("#q");
+  qi.addEventListener("input",function(e){ clearTimeout(timer); var v=e.target.value; showSug(); timer=setTimeout(function(){ S.q=v; S.page=0; S.rlimit=40; S.open=null; refresh(); },220); });
+  qi.addEventListener("focus",function(){ if(qi.value.trim().length>=2) showSug(); });
+  qi.addEventListener("blur",function(){ setTimeout(hideSug,120); });
+  qi.addEventListener("keydown",function(e){
+    var open=!sugEl.hidden;
+    if(e.key==="ArrowDown"){ e.preventDefault(); if(!open) showSug(); if(sugList.length){ sugIdx=(sugIdx+1)%sugList.length; markSug(); } }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); if(sugList.length){ sugIdx=(sugIdx<=0?sugList.length:sugIdx)-1; markSug(); } }
+    else if(e.key==="Escape"){ hideSug(); }
+    else if(e.key==="Enter"){
+      if(open&&sugIdx>=0){ e.preventDefault(); clearTimeout(timer); chooseSug(sugList[sugIdx]); }
+      else { var v=qi.value.trim().toLowerCase(), sl=suggest(v); var live=W.some(function(w){return w.h.indexOf(v)>=0}); if(sl.length&&!live){ e.preventDefault(); clearTimeout(timer); chooseSug(sl[0]); } else hideSug(); }
+    }
+  });
+  sugEl.addEventListener("mousedown",function(e){ e.preventDefault(); var li=e.target.closest("li"); if(li){ clearTimeout(timer); chooseSug(sugList[+li.dataset.i]); } });
+  ["ty","from","to","off"].forEach(function(id){ $("#"+id).addEventListener("change",function(e){ S[id]=e.target.value; S.page=0; S.rlimit=40; S.open=null; refresh(); }); });
+  $("#dist").addEventListener("change",function(e){ selectDistrict(e.target.value===""?-1:+e.target.value); });
+  $("#reset").addEventListener("click",function(){
+    clearTimeout(timer);
+    S.q="";S.ty="0";S.from="";S.to="";S.off="";S.c=-1;S.g=-1;S.pl=-1;S.page=0;S.open=null;S.rlimit=40;setDistrict(-1);
+    $("#q").value="";$("#ty").value="0";$("#from").value="";$("#to").value="";$("#off").value="";
+    hideSug(); setPreset(); S.tab="roads"; refresh();
+  });
+  document.querySelector(".views").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||S.view===b.dataset.view) return; S.view=b.dataset.view; refresh(); if(S.view==="explore") schedule(); });
+  document.querySelector(".tabs").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; S.tab=b.dataset.tab; refresh(); });
+  $("#chips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-clear]"); if(!b) return; var c=b.dataset.clear;
+    if(c==="p"){ clearPlace(); return; }
+    if(c==="d"){ selectDistrict(-1); return; }
+    if(c==="g") S.g=-1; else S.c=-1; S.page=0; refresh();
+  });
+  document.addEventListener("click",function(e){
+    var b;
+    if((b=e.target.closest("[data-year]"))){ S.from=S.to=b.dataset.year; $("#from").value=S.from; $("#to").value=S.to; S.page=0; S.open=null; refresh(); return; }
+    if((b=e.target.closest("[data-dd]"))){ selectDistrict(S.d===+b.dataset.dd?-1:+b.dataset.dd); return; }
+    if((b=e.target.closest("[data-dsort]"))){ var sk=b.dataset.dsort; if(DASH.sort===sk) DASH.dir=-DASH.dir; else { DASH.sort=sk; DASH.dir=sk==="name"?1:-1; } renderDash(); return; }
+    if((b=e.target.closest("[data-heat]"))){ DASH.heat=b.dataset.heat; renderDash(); return; }
+    if((b=e.target.closest("[data-dcon]"))){ S.c=+b.dataset.dcon; S.tab="works"; S.view="explore"; selectDistrict(+b.dataset.dcd); return; }
+    if((b=e.target.closest("[data-tender]"))){ S.q=b.dataset.tender; $("#q").value=S.q; S.tab="works"; S.view="explore"; S.page=0; S.open=+S.q; refresh(); window.scrollTo(0,0); return; }
+    if((b=e.target.closest("[data-did]"))){ if(DID) chooseSug(DID); return; }
+    if((b=e.target.closest("#p-roads .road"))){ pickGroup(+b.dataset.g); return; }
+    if(e.target.closest("#morer")){ S.rlimit+=40; refresh(); return; }
+    if((b=e.target.closest("#p-cons .crow"))){ S.c=+b.dataset.c; S.tab="works"; S.page=0; S.open=null; refresh(); return; }
+    if((b=e.target.closest("[data-sort]"))){ var k=b.dataset.sort; if(S.sort===k) S.dir=-S.dir; else { S.sort=k; S.dir=k==="gap"?1:-1; } S.page=0; refresh(); return; }
+    if(e.target.closest("#prev")){ S.page=Math.max(0,S.page-1); refresh(); return; }
+    if(e.target.closest("#next")){ S.page++; refresh(); return; }
+    if((b=e.target.closest("[data-pick]"))){ pickGroup(+b.dataset.pick); return; }
+    if((b=e.target.closest("[data-cpick]"))){ if(b.dataset.go) S.tab=b.dataset.go; S.c=+b.dataset.cpick; S.page=0; S.open=null; refresh(); return; }
+    if(e.target.closest(".dact a")||e.target.closest(".detail")) return;
+    if((b=e.target.closest("tr.row"))){ var id=+b.dataset.open; S.open=(S.open===id?null:id); renderWorks(); return; }
+  });
+  document.addEventListener("keydown",function(e){
+    if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("tr.row")){ e.preventDefault(); var id=+e.target.dataset.open; S.open=(S.open===id?null:id); renderWorks(); }
+  });
+  setPreset(); refresh();
+})();
+})();
+</script>
+</body>
+</html>

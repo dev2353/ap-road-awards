@@ -1,0 +1,3 @@
+file_name,department,circle_division,date_range,row_count,sha256,download_date
+sample_first_export.csv,sample,sample,made up,300,c5004dd2da3578c6a7e90d8af91745e8c1a902c4d5463a13edb0a47631c84e9c,2025-01-15
+sample_later_export.csv,sample,sample,made up,65,eff9759fa868e53e69b4821cee8861cd2699f2115ba3c1b3268c058dbf9ab313,2026-01-15
