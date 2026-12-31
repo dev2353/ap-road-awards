@@ -9,13 +9,15 @@ Written by the pipeline on every run.
 | tenders | 59,917 |
 | awarded | 43,245 |
 | contractor names | 3,354 |
-| places | 3,678 |
-| road works | 35,134 |
-| road works grouped | 27,352 |
-| road works with place | 25,712 |
-| road groups | 7,856 |
-| all works with place | 30,795 |
+| places | 3,675 |
+| road works | 34,909 |
+| road works grouped | 27,219 |
+| road works with place | 25,562 |
+| road groups | 7,836 |
+| all works with place | 30,727 |
 | works without district | 1,127 |
+| works awarded again | 267 |
+| value awarded again | 2,162,371,787 |
 
 ## Checks
 
@@ -39,6 +41,8 @@ Written by the pipeline on every run.
 | silver | awards.road_id exists in dim_road | error | pass | 0 orphans |
 | silver | award_place.place_id exists in dim_place | error | pass | 0 orphans |
 | silver | road_place.place_id exists in dim_place | error | pass | 0 orphans |
+| silver | awards.later_tender_id exists in awards | error | pass | 0 orphans |
+| silver | place alias without a matching place | warning | pass | 0 rows |
 | silver | no contractor name | warning | flagged | 15 rows |
 | silver | no estimate | warning | flagged | 18 rows |
 | silver | no quoted value | warning | flagged | 22 rows |

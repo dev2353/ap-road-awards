@@ -13,10 +13,11 @@ from .db import connect, rows, sql_text, view, write_parquet
 from .districts import DISTPAT, Districts
 from .gazetteer import Gazetteer, PlaceMatcher, key, km_between
 from .offices import office_info
-from .overrides import load_aliases, load_corrections
+from .overrides import load_aliases, load_corrections, load_place_aliases
+from .repeats import later_awards
 
 SILVER_TABLES = ("awards", "dim_contractor", "dim_office", "dim_district", "dim_work_type",
-                 "dim_place", "dim_road", "award_place", "road_place")
+                 "dim_place", "dim_road", "award_place", "road_place", "place_alias")
 
 
 def typed_awards(cfg):
@@ -34,6 +35,7 @@ class Enricher:
         self.places = PlaceMatcher(self.gazetteer)
         self.contractors = ContractorIndex(load_aliases(cfg.reference_dir))
         self.corrections = load_corrections(cfg.reference_dir, self.districts)
+        self.place_aliases = load_place_aliases(cfg.reference_dir, self.districts)
         self.offices = {}        # label -> id
         self._office_cache = {}  # raw office name -> office_info
         self.groups = []         # roads and maintenance sections
@@ -176,8 +178,22 @@ class Enricher:
             dim_road.append({"road_id": n, "road_name": name, "kind": g["kind"]})
             road_place += [{"road_id": n, "place_id": p, "position": i} for i, p in enumerate(ids)]
 
+        # other names people type -> district or place id; no target = this data does not have the place
+        uses = collections.Counter(pid[i] for w in works for i in w["places"])
+        place_alias = []
+        for alias, kind, name, district in self.place_aliases:
+            target = district
+            if kind == "place":
+                same_name = [p["place_id"] for p in dim_place if p["place_name"].lower() == name.lower()
+                             and district in (None, p["district_id"])]
+                target = max(same_name, key=uses.__getitem__, default=None)
+            place_alias.append({"alias": alias, "kind": kind, "target_id": target})
+
+        later = later_awards(works)
         return {
-            "awards": [{k: v for k, v in w.items() if k != "places"} for w in works],
+            "awards": [{**{k: v for k, v in w.items() if k != "places"}, "later_tender_id": later.get(w["tender_id"])}
+                       for w in works],
+            "place_alias": place_alias,
             "award_place": [{"tender_id": w["tender_id"], "place_id": pid[g], "position": i}
                             for w in works for i, g in enumerate(w["places"])],
             "dim_contractor": self.contractors.table(),

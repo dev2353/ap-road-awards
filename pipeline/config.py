@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
+SITE_URL = "https://who-built-ap-roads.pages.dev"                  # public address of the hosted page
+REPORT_URL = "https://github.com/dev2353/ap-road-awards/issues/new"  # where readers report a mistake
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,10 @@ class Config:
     @property
     def gold(self):
         return self.out_dir / "gold"
+
+    @property
+    def site(self):        # the folder to upload, beside the standalone page
+        return self.page.parent / ("sample-site" if self.page.stem == "sample" else "site")
 
 
 def real_config():

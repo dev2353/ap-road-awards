@@ -74,3 +74,35 @@ def test_unreadable_amount_fails_loudly(world):
     world.export("a.csv", [row(1, ROAD, quoted="about 5 lakh")], "2024-05-01")
     with pytest.raises(duckdb.ConversionException):
         data(world)
+
+
+def test_repeat_awards_are_linked_and_still_counted(world):
+    world.export("a.csv", [row(1, ROAD), {**row(2, ROAD.replace(" - ", " to ") + " (2nd Call)"), "Published Date": "05/04/2024"},
+                           row(3, ROAD.replace("6/0", "8/0"))], "2024-05-01")
+    d = data(world)
+    assert [w[13] for w in d["works"]] == [2, 0, 0]
+    metrics = json.loads((world.cfg.gold / "quality.json").read_text(encoding="utf-8"))["metrics"]
+    assert metrics["works_awarded_again"] == 1 and metrics["value_awarded_again"] == 95000
+    assert query(world, "SELECT sum(works) FROM '{gold}/year_trend.parquet'") == [(3,)]
+
+
+def test_place_aliases_point_at_districts_and_places(world):
+    world.export("a.csv", [row(1, ROAD)], "2024-05-01")
+    (world.reference / "place_aliases.csv").write_text(
+        "alias,kind,name,district\nVizag,district,Guntur,\nAnakapalle,place,Anakapalli,Anakapalli\n"
+        "Bezawada,place,Vijayawada,\n", encoding="utf-8")
+    d = data(world)
+    found = {alias: (kind, i) for alias, kind, i in d["aliases"]}
+    assert set(found) == {"Vizag", "Anakapalle"}  # this data has no Vijayawada
+    assert d["districts"][found["Vizag"][1]] == "Guntur"
+    assert d["places"][found["Anakapalle"][1]][2] == "Anakapalli"
+    checks = json.loads((world.cfg.gold / "quality.json").read_text(encoding="utf-8"))["checks"]
+    assert [c["detail"] for c in checks if c["check"] == "place alias without a matching place"] == ["1 rows"]
+
+
+@pytest.mark.parametrize("line", ["Vizag,district,Vizagg,", "Vizag,place,Anakapalli,Nowhere", "Vizag,town,Guntur,"])
+def test_a_wrong_place_alias_stops_the_run(world, line):
+    world.export("a.csv", [row(1, ROAD)], "2024-05-01")
+    (world.reference / "place_aliases.csv").write_text(f"alias,kind,name,district\n{line}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="place_aliases"):
+        data(world)

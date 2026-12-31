@@ -16,7 +16,8 @@ def export_site_data(con, cfg, tenders, downloaded):
     # positional arrays keep the embedded file small; see docs/data_dictionary.md
     works = [[r["tender_id"], r["tender_no"], r["published"], r["work_text"], r["work_type_id"], r["office_id"],
               r["estimate"], r["quoted"], r["contractor_id"], -1 if r["road_id"] is None else r["road_id"], r["chainage"],
-              places_of.get(r["tender_id"], []), -1 if r["district_id"] is None else r["district_id"]]
+              places_of.get(r["tender_id"], []), -1 if r["district_id"] is None else r["district_id"],
+              r["later_tender_id"] or 0]
              for r in rows(con, "SELECT *, strftime(published_date, '%Y-%m-%d') AS published FROM awards ORDER BY tender_id")]
     published = sorted(w[2] for w in works)
     out = {
@@ -30,5 +31,7 @@ def export_site_data(con, cfg, tenders, downloaded):
         "districts": column("dim_district", "district_name", "district_id"),
         "places": [[r["lat"], r["lon"], r["place_name"], r["district_id"], int(r["loose_match"]), r["other_spellings"]]
                    for r in rows(con, "SELECT * FROM dim_place ORDER BY place_id")],
+        "aliases": [[r["alias"], r["kind"], r["target_id"]]
+                    for r in rows(con, "SELECT * FROM place_alias WHERE target_id IS NOT NULL ORDER BY alias, kind")],
     }
     (cfg.gold / "data.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

@@ -33,3 +33,20 @@ def load_corrections(reference_dir, districts):
             fix["district"] = districts.ids[row["district"]]
         out[int(row["tender_id"])] = fix
     return out
+
+
+def load_place_aliases(reference_dir, districts):
+    """(alias, kind, place name or None, district id or None). A typo stops the run."""
+    out = []
+    for row in _read(reference_dir / "place_aliases.csv"):
+        alias, kind, name, district = (row.get(k, "") for k in ("alias", "kind", "name", "district"))
+        if not alias:
+            continue
+        if kind not in ("district", "place"):
+            raise ValueError(f"place_aliases.csv: unknown kind {kind!r}; use district or place")
+        if kind == "district":
+            district, name = name, None
+        if (kind == "district" or district) and district not in districts.ids:
+            raise ValueError(f"place_aliases.csv: unknown district {district!r}")
+        out.append((alias, kind, name, districts.ids.get(district)))
+    return out

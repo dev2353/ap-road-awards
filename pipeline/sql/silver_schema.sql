@@ -11,7 +11,8 @@ CREATE TABLE awards (
     contractor_id   INTEGER,
     road_id         INTEGER,  -- null = no road or section could be read
     chainage        VARCHAR,
-    district_id     INTEGER   -- null = unknown
+    district_id     INTEGER,  -- null = unknown
+    later_tender_id BIGINT    -- next award with the same description; null = none found
 );
 CREATE TABLE dim_contractor (contractor_id INTEGER, contractor_name VARCHAR, name_key VARCHAR);
 CREATE TABLE dim_office     (office_id INTEGER, office_name VARCHAR);
@@ -29,3 +30,4 @@ CREATE TABLE dim_place (
 CREATE TABLE dim_road    (road_id INTEGER, road_name VARCHAR, kind VARCHAR);  -- corridor | section
 CREATE TABLE award_place (tender_id BIGINT, place_id INTEGER, position INTEGER);
 CREATE TABLE road_place  (road_id INTEGER, place_id INTEGER, position INTEGER);
+CREATE TABLE place_alias (alias VARCHAR, kind VARCHAR, target_id INTEGER);  -- district | place id

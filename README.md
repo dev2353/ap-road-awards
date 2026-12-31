@@ -42,10 +42,10 @@ Stack: Python, DuckDB, Parquet, pandas (for Excel), plain HTML/CSS/JavaScript.
 |---|---|
 | Tenders loaded | 59,917 |
 | Awarded works | 43,245 |
-| Road and bridge works | 35,134 |
+| Road and bridge works | 34,909 |
 | Contractor names | 3,354 |
-| Places matched | 3,678 |
-| Road works with at least one place | 25,712 (73%) |
+| Places matched | 3,675 |
+| Road works with at least one place | 25,562 (73%) |
 
 The full list of checks is in the [quality report](docs/quality_report.md).
 
@@ -70,6 +70,9 @@ python -m pipeline
 This takes about a minute and a half on a laptop and writes `dist/index.html` (about 12 MB), which
 opens by double-click. Real exports are not included in this repository.
 
+It also writes `dist/site/`, the folder to upload to a static host such as Cloudflare Pages. There the
+page loads a small core file first and fetches work descriptions when they are needed.
+
 ## Tests
 
 ```
@@ -86,8 +89,9 @@ npm run test:sample
 
 - **Manual download.** The portal asks for a CAPTCHA, so a person downloads the exports. The
   pipeline never tries to get around it. The manifest records what was downloaded.
-- **A static page, no server.** Anyone can open the file, offline. The trade-off is size: it embeds
-  all the data, which will not scale much past this.
+- **One template, two outputs, no server.** The standalone file opens offline and embeds all the data
+  (about 12 MB). The hosted version loads under 1 MB first and the rest on demand ([site.py](pipeline/site.py)).
+- **Every view has a link.** The address holds the filters, so a road, place or tender can be shared.
 - **Approximate fields stay marked as approximate.** Places and roads come from free text.
 
 More in [docs/decisions.md](docs/decisions.md) and the [data dictionary](docs/data_dictionary.md).
@@ -100,17 +104,17 @@ More in [docs/decisions.md](docs/decisions.md) and the [data dictionary](docs/da
   verified. This sample is too small to quote as an accuracy figure.
 - There is no contractor ID, so contractors are grouped by name. Different firms with one name are
   merged, and one firm spelled two ways is counted twice.
-- A work that was tendered again can be counted more than once.
+- A work that was awarded again can be counted more than once. Later awards with the same description
+  and a similar estimate are linked as a hint; totals are not changed.
 - The Telugu wording has not been reviewed by a fluent reader.
 
 ## What could come next
 
 - **Measure place matching** on 200 to 300 hand-labelled tenders and report precision and recall.
-- **Handle repeat calls** (2nd call, 3rd call) so value is not counted twice.
+- **Confirm repeat awards** (2nd call, 3rd call) so value is not counted twice.
 - **Review contractor name variants** and record them in `data/reference/contractor_aliases.csv`.
 - **Run the tests on every push** with GitHub Actions, using the sample data.
-- **Publish a live demo** on GitHub Pages, with a way to report mistakes.
-- **Add other departments**, and split the data into smaller files when one page gets too large.
+- **Add other departments**.
 
 ## Credits and licence
 

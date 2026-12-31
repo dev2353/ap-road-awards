@@ -31,7 +31,8 @@ def read_manifest(raw_dir):
 def export_files(raw_dir):
     """Exports directly in raw_dir (sub-folders such as incoming/ are not loaded)."""
     return [p for p in raw_dir.iterdir()
-            if p.suffix.lower() in (".xlsx", ".csv") and p.name not in ("manifest.csv", "corrections.csv", "contractor_aliases.csv")]
+            if p.suffix.lower() in (".xlsx", ".csv") and p.name not in ("manifest.csv", "corrections.csv", "contractor_aliases.csv",
+                                                                     "place_aliases.csv")]
 
 
 def read_export(path):

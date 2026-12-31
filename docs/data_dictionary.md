@@ -22,6 +22,7 @@ Every column of the exports, as text, plus `_source_file`, `_load_order` and `_r
 | road_id | Road or maintenance section; null if none could be read |
 | chainage | Kilometre range as written |
 | district_id | Present-day district (approximate); null if unknown |
+| later_tender_id | The next award of the same type with the same description (ignoring case, punctuation, call numbers and small joining words; 40 characters or more), published on another day with an estimate within 20%; null if none. It may be the same work tendered again, or a separate job on the same stretch. Nothing is removed from totals |
 
 ### Dimensions and bridges
 | Table | Columns |
@@ -34,6 +35,7 @@ Every column of the exports, as text, plus `_source_file`, `_load_order` and `_r
 | dim_road | road_id, road_name, kind (corridor or section) |
 | award_place | tender_id, place_id, position |
 | road_place | road_id, place_id, position |
+| place_alias | alias, kind (district or place), target_id (district_id or place_id; null if this data has no such place). From `reference/place_aliases.csv` |
 
 IDs are assigned during a run. They are not stable between runs on different data.
 
@@ -53,8 +55,9 @@ IDs are assigned during a run. They are not stable between runs on different dat
 `works` holds positional arrays to keep the file small:
 
 `[tender_id, tender_no, published, work_text, work_type_id, office_id, estimate, quoted,
-contractor_id, road_id or -1, chainage, [place_id], district_id or -1]`
+contractor_id, road_id or -1, chainage, [place_id], district_id or -1, later_tender_id or 0]`
 
 `places` holds `[lat, lon, name, district_id, loose_match, other_spellings]`. `contractors`,
 `offices`, `districts` and `types` are name lists indexed by ID. `groups` holds roads and sections
-as `{kind, places, name}`. `meta` holds the download date and counts.
+as `{kind, places, name}`. `aliases` holds `[alias, "district" or "place", id]`, other names people
+type in the search. `meta` holds the download date and counts.

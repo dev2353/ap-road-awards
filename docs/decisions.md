@@ -25,6 +25,21 @@ Matches that needed the looser key are drawn with a dashed outline on the map.
 Fixes live in `data/reference/` and are applied last, so a re-run does not lose them:
 - `corrections.csv`: override a tender's work type or district.
 - `contractor_aliases.csv`: merge spellings of one contractor.
+- `place_aliases.csv`: other names people type for a place or district. An unknown district stops the
+  run; a place the data does not have is skipped and counted in the quality report.
+
+## Supplies are not road works
+Hired vehicles, computers, stationery and laboratory supplies are often tendered as a "Sub work" under
+a road's name. Those are typed Other, and upkeep of office air-conditioning, CCTV and power backup is
+typed Electrical. The rules match specific phrases, so some such tenders will still be typed as roads.
+
+## Repeat awards are linked, not removed
+The same description is sometimes awarded more than once. The earlier award points to the next one
+(`later_tender_id`) so the page can say it "may be the same work". The export cannot show whether the
+first contract was cancelled or whether these are separate jobs on one stretch, so totals still count
+every award. Only identical descriptions (after normalising) are linked; there is no fuzzy matching. The
+two awards must also be published on different days with estimates within 20% of each other: without
+that rule, about 16 of 40 linked pairs read by hand looked like separate jobs.
 
 ## Page and marts
 The page works out its own totals in JavaScript because every filter changes them. The gold marts

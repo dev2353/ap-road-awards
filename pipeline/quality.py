@@ -64,6 +64,11 @@ def check_silver(con, report, downloaded=""):
                 f"WHERE t.{column} IS NOT NULL AND d.{column} IS NULL")
         report.require(s, f"{table}.{column} exists in {dim}", n == 0, f"{n} orphans")
 
+    n = one("""SELECT count(*) FROM awards a LEFT JOIN awards b ON a.later_tender_id = b.tender_id
+               WHERE a.later_tender_id IS NOT NULL AND b.tender_id IS NULL""")
+    report.require(s, "awards.later_tender_id exists in awards", n == 0, f"{n} orphans")
+
+    report.warn(s, "place alias without a matching place", one("SELECT count(*) FROM place_alias WHERE target_id IS NULL"))
     report.warn(s, "no contractor name", one("""SELECT count(*) FROM awards JOIN dim_contractor USING (contractor_id)
                                                 WHERE contractor_name = 'Name not recorded'"""))
     report.warn(s, "no estimate", one("SELECT count(*) FROM awards WHERE estimate <= 0"))
@@ -97,4 +102,6 @@ def collect_metrics(con, report, tenders):
         "road_groups": one("SELECT count(*) FROM dim_road"),
         "all_works_with_place": one("SELECT count(DISTINCT tender_id) FROM award_place"),
         "works_without_district": one("SELECT count(*) FROM awards WHERE district_id IS NULL"),
+        "works_awarded_again": one("SELECT count(later_tender_id) FROM awards"),
+        "value_awarded_again": one("SELECT coalesce(sum(quoted), 0) FROM awards WHERE later_tender_id IS NOT NULL"),
     })

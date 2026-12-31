@@ -5,7 +5,7 @@ const read = p => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
 const sample = process.argv.includes("--sample");
 const html = read(sample ? "dist/sample.html" : "dist/index.html");
 const data = JSON.parse(read(sample ? "data/sample/out/gold/data.json" : "data/gold/data.json"));
-const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "file:///index.html" });
+const dom = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true, url: "https://roads.test/" });
 const w = dom.window, d = w.document, errors = [];
 w.addEventListener("error", e => errors.push(e.message));
 const $ = s => d.querySelector(s), $$ = s => [...d.querySelectorAll(s)];
@@ -49,6 +49,37 @@ setTimeout(() => {
   assert(typeQ("Anap").some(s => /^Anakapalli/.test(s)), "'Anap' should still offer Anakapalli");
   assert(typeQ("anakpalli").some(s => /^Anakapalli/.test(s)), "typo 'anakpalli' should offer Anakapalli");
   assert(typeQ("vakda").some(s => /^Vakada/.test(s)), "'vakda' should suggest a Vakada contractor");
+
+  // names people use: the short English name, Telugu places, and a tender ID
+  assert(/^Visakhapatnam/.test(typeQ("Vizag")[0]), "'Vizag' should suggest Visakhapatnam first");
+  assert(typeQ("నర్సీపట్నం").some(s => /^Narsipatnam/.test(s)), "a Telugu place name should be found");
+  const enter = v => { typeQ(v); $("#q").dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true })); };
+  enter("Vizag");
+  assert(/District: Visakhapatnam/.test($("#chips").textContent), "Enter should pick a sure match");
+  assert(/district=visakhapatnam/.test(w.location.hash), "the address should describe the view");
+  $("#reset").click();
+  enter("bridge");
+  const bridges = data.works.filter(x => x[4] === 0 && /bridge/i.test(x[3] + " " + x[1] + " " + data.contractors[x[8]])).length.toLocaleString("en-IN");
+  assert(shows(bridges), "Enter on other words should search the descriptions");
+  assert(/Text: bridge/.test($("#chips").textContent), "a text search should show as a chip");
+  $("#reset").click();
+  const again = data.works.find(x => x[13]);
+  enter(String(again[0]));
+  assert($("#p-works").textContent.includes("same description") && $("#p-works").textContent.includes(again[13]), "a work awarded again should point to the later award");
+  assert($("#p-works a[href*='/issues/new?title=']").href.includes(again[0]), "the report link should name the tender");
+  assert.strictEqual($$("#p-works tr.detail").length, 1, "a tender ID should open its record");
+  $("#reset").click();
+  assert.strictEqual(w.location.hash, "", "the default view should have a clean address");
+
+  // a shared link restores the view
+  const follow = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent("hashchange")); };
+  follow("#district=guntur&from=2020&to=2021&tab=cons");
+  assert(/District: Guntur/.test($("#chips").textContent) && $("#from").value === "2020" && !$("#p-cons").hidden, "a link should restore the filters");
+  follow("#tender=" + again[0]);
+  assert.strictEqual($$("#p-works tr.detail").length, 1, "a record link should open the record");
+  follow("#district=nowhere&from=abc&road=%E0%A4%A");
+  assert(shows(roads), "a broken link should fall back to the default view");
+  follow("");
 
   // selecting a place filters the list and draws dotted legs
   typeQ("Anakapalli"); pick(/^Anakapalliplace/);

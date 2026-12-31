@@ -1,4 +1,5 @@
 """The whole pipeline, in order. Each stage reads what the previous one wrote."""
+import gzip
 import time
 
 from .boundaries import build_boundaries
@@ -9,6 +10,7 @@ from .ingest import ingest
 from .marts import build_marts
 from .page import build_page
 from .quality import Report, check_gold, check_silver, collect_metrics
+from .site import build_site
 
 
 def run(cfg, log=print):
@@ -38,9 +40,11 @@ def run(cfg, log=print):
     step("gold: site data and page")
     export_site_data(con, cfg, tenders, loaded["downloaded"])
     build_page(cfg)
+    site, core = build_site(cfg)
 
     flagged = [c for c in report.checks if not c["passed"]]
     step(f"done: {report.metrics['awarded']:,} awarded works, {len(report.checks)} checks, {len(flagged)} flagged")
     log(f"page: {cfg.page}")
+    log(f"site folder: {site} (core.json {len(gzip.compress(core.read_bytes(), 6)) / 1024:,.0f} KB gzipped)")
     log(f"quality report: {cfg.gold / 'quality_report.md'}")
     return report
